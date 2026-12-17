@@ -1,5 +1,5 @@
 # Game balance and calculation checks
-Draft V1.0.0 · 2026-12-17 · owner Designer · pending
+Approved baseline V1.0.0 · 2026-12-17 · owner Designer · approved by Christian Martin; open decisions remain pending
 Authority for calculations supporting [GDD](GDD.md) and specialist combat/weapon specs. No numeric production balance signed off.
 ## Source baseline (GameTypes.cs/AshPlayer.cs/Projectile.cs)
 Attack = max(1, Unity Mathf.RoundToInt(baseDamage × multiplier)); midpoint ties to even per intended Unity semantics; test actual Unity. Berserker multiplier 1.30 if 2×HP < maxHP, else 1; Knight incoming multiplier .85, others 1. Heal = min(maxHP, HP + approved positive heal), death HP=max(0,health−mitigated). Source -1 unlimited; finite decremented one per accepted shot, source repeated secondary pickup adds 35. Proposed reject negative damage/heal, explicit infinite resource, cap finite ammo and prevent duplicate credit. 

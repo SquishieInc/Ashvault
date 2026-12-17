@@ -1,5 +1,5 @@
 # Narrative design
-**SPEC-05 · V1.0.0 · Draft · 2026-12-17 · owner Senior Game Designer · approval pending**
+**SPEC-05 · V1.0.0 · Approved baseline · 2026-12-17 · owner Senior Game Designer · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending**
 AV-016 / GDD-REQ-004. The user requests unique class-specific quest context each scenario/level, motivation, discoveries, goal and outcome positive or negative. Shared physical maps; narrative does not imply branching missions or unimplemented events. 
 ## Content and schema
 IDs classId/scenarioId/mapId/beatId (intro/ending), title/localisationKey/body/objective, optional asset, guaranteed discovery flag and outcomeTone. 8 classes ×3 scenarios ×3 levels =72 distinct intros, 24 endings; 96 core records plus 8 bios and 3 summaries proposed. 30–65 words each intro, 50–100 ending; first begins motive/goal, second guaranteed event/finding, third revelation and confrontation, ending shows consequence. Distinct voice, concise, no optional secret stated as found without flag. No mandatory slow typewriter, unlimited reading, explicit Continue, Skip/replay proposed. 

@@ -1,5 +1,5 @@
 # Device and input compatibility
-Draft V1.0.0 · 2026-12-17 · pending; actual supported hardware TBD DEC-010.
+Approved baseline V1.0.0 · 2026-12-17 · approved by Christian Martin; open decisions remain pending; actual supported hardware TBD DEC-010.
 | Tier | Device/OS to record | Input | Checks | Result |
 |---|---|---|---|---|
 | Windows | reference min + recommended GPU, OS TBD | KB/mouse Xbox/PS-style | build install/render/route/60fps profile/controller reconnect | Not run |

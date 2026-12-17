@@ -1,5 +1,5 @@
 # Privacy compliance
-Draft V1.0.0 · 2026-12-17 · pending legal review. [DOC-19](Legal-Privacy-Licensing.md) authoritative.
+Approved baseline V1.0.0 · 2026-12-17 · pending legal review. [DOC-19](Legal-Privacy-Licensing.md) authoritative.
 | Data flow | Expected/actual | Purpose and storage | Verify |
 |---|---|---|---|
 | Local checkpoint | proposed | run ID, class/map/health/ammo/story, local container; no real identity | save inspection and clear-data policy |

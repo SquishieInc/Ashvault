@@ -1,5 +1,5 @@
 # Weapon design bible
-**SPEC-02 · V1.0.0 · Draft · 2026-12-17 · owner Senior Game Designer · Approval pending**
+**SPEC-02 · V1.0.0 · Approved baseline · 2026-12-17 · owner Senior Game Designer · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending**
 Authority [GDD](../01-Design/GDD.md), [balance](../01-Design/Game-Balance.md), [progression](../01-Design/Progression.md); GDD-REQ-001/003; AV-017A–D.
 ### Source values (not production approved)
 Each cell shows name; damage/cooldown seconds; ammo capacity at spawn (−1 unlimited in source); range metres.

@@ -1,5 +1,5 @@
 # Risk register
-Draft V1.0.0 · 2026-12-17 · pending. Rated qualitative likelihood/impact (H/M/L) proposals, not statistics. Review every milestone.
+Approved baseline V1.0.0 · 2026-12-17 · approved by Christian Martin; open decisions remain pending. Rated qualitative likelihood/impact (H/M/L) proposals, not statistics. Review every milestone.
 | ID | Risk | L/I | Owner | Mitigation / trigger | Gate |
 |---|---|---|---|---|---|
 | RISK-001 | Runtime black screen/listener/missing materials or horizontal sprite | H/H | Architect | 10 cycle and eight-angle P0 proof; stop expansion on failure | P0 |

@@ -1,5 +1,5 @@
 # Specialist specifications
-V1.0.0 draft · 2026-12-17 · approval pending. These supplement rather than replace DOC-02/04/08. Only appropriate for this original class-based FPS.
+V1.0.0 Approved baseline · 2026-12-17 · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending. These supplement rather than replace DOC-02/04/08. Only appropriate for this original class-based FPS.
 - [Combat Design](Combat-Design.md) — timing, state, damage and encounter rules.
 - [Weapon Design Bible](Weapon-Design-Bible.md) — class arsenal/pickup/tier validation.
 - [Enemy and Bestiary Design](Enemy-Bestiary.md) — fifteen source archetypes, boss mechanics and art/AI acceptance.

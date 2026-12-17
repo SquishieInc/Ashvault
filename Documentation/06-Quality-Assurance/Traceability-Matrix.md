@@ -1,6 +1,6 @@
 # Requirements traceability matrix
 
-V1.0.0 · Draft · 2026-12-17 · owner QA · approval pending. IDs permanent. Each row links the authoritative requirement and anticipated implementation location (not claims of completion), verification test ID and acceptance evidence path. All production tests NOT RUN; D0 structural checks separately recorded; no accepted implementation inferred. Approved explicit user scope remains directed; engineering proposals require approval. Update row with exact file/test method and evidence commit as implemented. Evidence folder [Test-Evidence](Test-Evidence/README.md).
+V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending. IDs permanent. Each row links the authoritative requirement and anticipated implementation location (not claims of completion), verification test ID and acceptance evidence path. All production tests NOT RUN; D0 structural checks separately recorded; no accepted implementation inferred. Approved explicit user scope remains directed; engineering proposals require approval. Update row with exact file/test method and evidence commit as implemented. Evidence folder [Test-Evidence](Test-Evidence/README.md).
 
 | Requirement ID | Authority | Classification | Gate | Implementation location/status | Test ID | Evidence / status |
 |---|---|---|---|---|---|---|

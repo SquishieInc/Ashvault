@@ -7,15 +7,15 @@
 | Project | Ashvault |
 | Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
 | Version | V1.0.0 |
-| Status | Draft |
+| Status | Approved |
 | Created | 2026-12-17 |
 | Last reviewed | 2026-12-17 |
 | Owner | Art Director |
-| Approval | Pending — Christian Martin |
-| Dependencies | [DOC-07](../02-Technical/Performance.md) V1.0.0 Draft; [DOC-08](Art-Direction.md) V1.0.0 Draft; [DOC-10](Motion-Design.md) V1.0.0 Draft; [DOC-11](Audio-Design.md) V1.0.0 Draft; [DOC-19](../07-Publishing/Legal-Privacy-Licensing.md) V1.0.0 Draft |
+| Approval | Formally approved — Christian Martin, 2026-12-17 (D0 documentation baseline only) |
+| Dependencies | [DOC-07](../02-Technical/Performance.md) V1.0.0 Approved; [DOC-08](Art-Direction.md) V1.0.0 Approved; [DOC-10](Motion-Design.md) V1.0.0 Approved; [DOC-11](Audio-Design.md) V1.0.0 Approved; [DOC-19](../07-Publishing/Legal-Privacy-Licensing.md) V1.0.0 Approved |
 | Applicable milestones | P0–P4 |
 
-> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
+> Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
 
 ## Production workflow
 Only active Assets/Ashvault is runtime authority; legacy Docs retained for historical art references. Proposed folders within active source after approval: Art/Source (external art masters kept separately if large), Textures/Directional, Animated, Props, Weapons, UI, VFX, Environment; Resources retained until an ADR justifies migration; Audio/SFX, Music and Ambience; data/catalogues stable. Do not move/import assets in this documentation PR. Include Unity .meta on asset commits. Asset ID lower_snake_case, e.g. enemy_skeleton_reaver_walk, weapon_knight_oathbreaker_pickup, prop_fen_shroom, sfx_gate_bronze_open, ui_focus_rune, env_keep_sky. Stable ID independent of filename; use version in source art review, not runtime ID.
@@ -49,3 +49,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
+| V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |

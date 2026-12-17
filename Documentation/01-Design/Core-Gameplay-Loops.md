@@ -1,5 +1,5 @@
 # Core gameplay loops
-Draft V1.0.0 · 2026-12-17 · owner Designer · pending
+Approved baseline V1.0.0 · 2026-12-17 · owner Designer · approved by Christian Martin; open decisions remain pending
 Authority [GDD](GDD.md), [UI/UX](../03-Creative/UI-UX.md).
 **Encounter:** spot enemy/telegraph → choose weapon by target/range/resource → move/aim/strike → dodge/cover → resolve damage/death → collect health/resources/weapon where authored → reassess. Failed attack consumes only configured ammo; no duplicate hit. 
 **Level:** story and goal → explore landmarks and rooms → earn bronze/azure/crimson → optional secret/class shortcut and pickups → unlock gate with sigil/lever → finale boss if present → portal → result/carry and next intro. Player can backtrack unless clearly telegraphed lock and return path. Mandatory route cannot require optional secret or wrong class. 

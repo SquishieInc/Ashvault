@@ -1,5 +1,5 @@
 # Source and reconciliation register
-**V1.0.0 · 2026-12-17 · Draft · Approval pending**
+**V1.0.0 · 2026-12-17 · Approved baseline · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending**
 
 ## Evidence
 - [Main baseline](https://github.com/SquishieInc/Ashvault/commit/b57c373272e696ab23e57eecf9b1b7f13e93073b); [merged PR #1](https://github.com/SquishieInc/Ashvault/pull/1). Repository tree reviewed at pinned commit: 582 entries, not truncated; root Unity project active. 10 legacy Markdown documents in nested Docs plus nested README; root README and audit. Source checks exist and PR merged; no Unity run in this initialisation. GitHub connector inspected actual files, including GameTypes/AshPlayer/AshGame/EnemyCatalog/EnemyAI/Projectile, PlayerInput, directional animator and material cache, workflow/checker, all nine active map JSONs and version/manifest.

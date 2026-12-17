@@ -1,5 +1,5 @@
 # Licensing register
-Draft – 2026-12-17. No commercial clearance implied.
+Approved baseline – 2026-12-17. No commercial clearance implied.
 | Item | Source/creator evidence | Licence/rights | Status/action |
 |---|---|---|---|
 | Ashvault code | repository SquishieInc and prototype delivery | evidence of authorship/contribution and public repo licence TBD | verify before release |

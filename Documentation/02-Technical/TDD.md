@@ -7,15 +7,15 @@
 | Project | Ashvault |
 | Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
 | Version | V1.0.0 |
-| Status | Draft |
+| Status | Approved |
 | Created | 2026-12-17 |
 | Last reviewed | 2026-12-17 |
 | Owner | Technical Architect |
-| Approval | Pending — Christian Martin |
-| Dependencies | [DOC-02](../01-Design/GDD.md) V1.0.0 Draft; [DOC-05](Coding-Standards.md) V1.0.0 Draft; [DOC-06](Save-Persistence.md) V1.0.0 Draft; [DOC-07](Performance.md) V1.0.0 Draft; [DOC-17](../00-Project/Decision-Register.md) V1.0.0 Draft |
+| Approval | Formally approved — Christian Martin, 2026-12-17 (D0 documentation baseline only) |
+| Dependencies | [DOC-02](../01-Design/GDD.md) V1.0.0 Approved; [DOC-05](Coding-Standards.md) V1.0.0 Approved; [DOC-06](Save-Persistence.md) V1.0.0 Approved; [DOC-07](Performance.md) V1.0.0 Approved; [DOC-17](../00-Project/Decision-Register.md) V1.0.0 Approved |
 | Applicable milestones | P0–P4 |
 
-> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
+> Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
 
 ## Existing source architecture (repository root)
 Pinned evidence: main b57c373272e696ab23e57eecf9b1b7f13e93073b; merged stabilisation PR #1. Unity 6000.6.7f1, URP 17.6.0, Input System 1.20.1, uGUI 2.6.0; input handling Both per audit. Prototype.unity is enabled; don't rebuild automatically. Nested Ashvault/Assets is historical and not compiled. Existing scripts have no project-specific asmdefs in reviewed tree. Avoid engine/package upgrades now.
@@ -58,3 +58,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
+| V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |

@@ -7,15 +7,15 @@
 | Project | Ashvault |
 | Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
 | Version | V1.0.0 |
-| Status | Draft |
+| Status | Approved |
 | Created | 2026-12-17 |
 | Last reviewed | 2026-12-17 |
 | Owner | Senior Game Designer |
-| Approval | Pending — Christian Martin |
-| Dependencies | [DOC-02](../01-Design/GDD.md) V1.0.0 Draft; [DOC-03](Market-Research.md) V1.0.0 Draft; [DOC-17](Decision-Register.md) V1.0.0 Draft |
+| Approval | Formally approved — Christian Martin, 2026-12-17 (D0 documentation baseline only) |
+| Dependencies | [DOC-02](../01-Design/GDD.md) V1.0.0 Approved; [DOC-03](Market-Research.md) V1.0.0 Approved; [DOC-17](Decision-Register.md) V1.0.0 Approved |
 | Applicable milestones | P0–P4 |
 
-> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](Source-Register.md) and [decisions](Decision-Register.md).
+> Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](Source-Register.md) and [decisions](Decision-Register.md).
 
 ## Vision and positioning
 Ashvault is an original, premium, single-player dark-fantasy retro first-person action game. Swords, crossbows and magic replace modern firearms: fast exploration and combat in genuine 3D dungeons populated by directional 2D pixel-art creatures. The player's chosen class changes combat style, the weapons discovered, optional routes and personal story, not merely their appearance.
@@ -58,3 +58,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
+| V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |

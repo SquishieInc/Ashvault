@@ -7,15 +7,15 @@
 | Project | Ashvault |
 | Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
 | Version | V1.0.0 |
-| Status | Draft |
+| Status | Approved |
 | Created | 2026-12-17 |
 | Last reviewed | 2026-12-17 |
 | Owner | Technical Architect |
-| Approval | Pending — Christian Martin |
-| Dependencies | [DOC-04](TDD.md) V1.0.0 Draft; [DOC-08](../03-Creative/Art-Direction.md) V1.0.0 Draft; [DOC-13](../03-Creative/Asset-Production.md) V1.0.0 Draft; [DOC-16](../06-Quality-Assurance/QA-Strategy.md) V1.0.0 Draft; [DOC-18](../07-Publishing/Platform-Release-Guide.md) V1.0.0 Draft |
+| Approval | Formally approved — Christian Martin, 2026-12-17 (D0 documentation baseline only) |
+| Dependencies | [DOC-04](TDD.md) V1.0.0 Approved; [DOC-08](../03-Creative/Art-Direction.md) V1.0.0 Approved; [DOC-13](../03-Creative/Asset-Production.md) V1.0.0 Approved; [DOC-16](../06-Quality-Assurance/QA-Strategy.md) V1.0.0 Approved; [DOC-18](../07-Publishing/Platform-Release-Guide.md) V1.0.0 Approved |
 | Applicable milestones | P0–P4 |
 
-> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
+> Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
 
 ## Baseline and targets (proposed budgets, DEC-010)
 Existing low-resolution render target 426×240 and decals (64 desktop/20 mobile, expire 28/12 s); dynamic lighting, numerous meshes and BFS allocations need profiling. No measured runtime baseline exists. All numeric targets below are engineering proposal, not minimum supported specs or guarantees.
@@ -51,3 +51,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
+| V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |

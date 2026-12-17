@@ -1,5 +1,5 @@
 # Level design and sector specification
-**SPEC-04 · V1.0.0 · Draft · 2026-12-17 · owner Senior Game Designer · approval pending**
+**SPEC-04 · V1.0.0 · Approved baseline · 2026-12-17 · owner Senior Game Designer · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending**
 GDD-REQ-002/006/007, TDD-REQ-004, ART-REQ-002; AV-007/008/009/018. [Legacy map guide](../../Ashvault/Docs/CAMPAIGN_MAPS.md) and v4 source. Nine 48×34 grids; 3m/cell, first row highest Z; legacy sealed class doors optional, all three sigils mandatory, finale boss blocks exit. V4 18 polygons, 9 stairs, 9 additional secret segments, 27 levers, 27 visual overlays. Independent D0 static review confirmed 72/72 class/map key/exit routes even with secret tiles blocked (not physical collision proof). Existing pits 0.38m approximate cell-sized openings; not unrestricted polygon engine. Preserve old JSON and regression maps.
 ## Scenario grammar / proposed level briefs
 | ID | Space and pacing | Landmark/roof treatment and intent |

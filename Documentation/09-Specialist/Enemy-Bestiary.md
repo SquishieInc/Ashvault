@@ -1,5 +1,5 @@
 # Enemy and bestiary design
-**SPEC-03 · V1.0.0 · Draft · 2026-12-17 · Designer · approval pending**
+**SPEC-03 · V1.0.0 · Approved baseline · 2026-12-17 · Designer · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending**
 [Source roster](../../Ashvault/Docs/ENEMY_ROSTER.md) and active EnemyCatalog.cs. Values are first-pass source baseline, not accepted balancing; 15 total includes 3 bosses. Use stable enum IDs; display strings may change only with approval.
 | ID / display | HP / speed | Damage / cooldown | Role |
 |---|---|---|---|

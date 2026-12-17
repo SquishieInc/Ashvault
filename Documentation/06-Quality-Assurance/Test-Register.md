@@ -1,6 +1,6 @@
 # Test register
 
-V1.0.0 · Draft · 2026-12-17 · owner QA · pending. Test cases defined, not implemented or executed. Use exact IDs in future test code/acceptance reports. Existing offline source checker preserved; no prior accepted test IDs identified in reviewed documentation. 
+V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian Martin; open decisions remain pending. Test cases defined, not implemented or executed. Use exact IDs in future test code/acceptance reports. Existing offline source checker preserved; no prior accepted test IDs identified in reviewed documentation. 
 
 | Test ID | Requirement | Phase | Method / expected outcome | Current status |
 |---|---|---|---|---|

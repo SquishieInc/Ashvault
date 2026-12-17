@@ -7,15 +7,15 @@
 | Project | Ashvault |
 | Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
 | Version | V1.0.0 |
-| Status | Draft |
+| Status | Approved |
 | Created | 2026-12-17 |
 | Last reviewed | 2026-12-17 |
 | Owner | Publishing Consultant |
-| Approval | Pending — Christian Martin |
-| Dependencies | [DOC-01](../00-Project/Game-Concept.md) V1.0.0 Draft; [DOC-03](../00-Project/Market-Research.md) V1.0.0 Draft; [DOC-14](../04-Production/Roadmap.md) V1.0.0 Draft; [DOC-18](Platform-Release-Guide.md) V1.0.0 Draft; [DOC-19](Legal-Privacy-Licensing.md) V1.0.0 Draft |
+| Approval | Formally approved — Christian Martin, 2026-12-17 (D0 documentation baseline only) |
+| Dependencies | [DOC-01](../00-Project/Game-Concept.md) V1.0.0 Approved; [DOC-03](../00-Project/Market-Research.md) V1.0.0 Approved; [DOC-14](../04-Production/Roadmap.md) V1.0.0 Approved; [DOC-18](Platform-Release-Guide.md) V1.0.0 Approved; [DOC-19](Legal-Privacy-Licensing.md) V1.0.0 Approved |
 | Applicable milestones | P0, P3–P4 |
 
-> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
+> Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
 
 ## Positioning and audience
 Ashvault is a premium original class-based dark-fantasy retro FPS, intended Dreadkiln Games attribution pending; differentiate through meaningful weapon discovery, personal narrative, thematic architecture, secrets and controller compatibility. Do not market as a clone or use other titles' trademarks as title/branding. Target desktop retro FPS and fantasy players, secondary premium mobile after controls/performance evidence. Pricing research DOC-03; no accepted price, sales forecast, launch date or marketing budget. No IAP, ads, live operations monetisation or account funnel.
@@ -45,3 +45,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
+| V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |

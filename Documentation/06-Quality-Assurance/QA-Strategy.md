@@ -7,15 +7,15 @@
 | Project | Ashvault |
 | Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
 | Version | V1.0.0 |
-| Status | Draft |
+| Status | Approved |
 | Created | 2026-12-17 |
 | Last reviewed | 2026-12-17 |
 | Owner | Quality Assurance Lead |
-| Approval | Pending — Christian Martin |
-| Dependencies | [DOC-04](../02-Technical/TDD.md) V1.0.0 Draft; [DOC-06](../02-Technical/Save-Persistence.md) V1.0.0 Draft; [DOC-07](../02-Technical/Performance.md) V1.0.0 Draft; [DOC-12](../03-Creative/Accessibility.md) V1.0.0 Draft; [DOC-15](../04-Production/Milestone-Planning-Acceptance.md) V1.0.0 Draft |
+| Approval | Formally approved — Christian Martin, 2026-12-17 (D0 documentation baseline only) |
+| Dependencies | [DOC-04](../02-Technical/TDD.md) V1.0.0 Approved; [DOC-06](../02-Technical/Save-Persistence.md) V1.0.0 Approved; [DOC-07](../02-Technical/Performance.md) V1.0.0 Approved; [DOC-12](../03-Creative/Accessibility.md) V1.0.0 Approved; [DOC-15](../04-Production/Milestone-Planning-Acceptance.md) V1.0.0 Approved |
 | Applicable milestones | P0–P4 |
 
-> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
+> Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
 
 ## Strategy and current evidence
 Reviewed main source baseline b57c373… and legacy QA reports; repository Tools/check_unity_project.py and .github workflow check structure, nine maps and 72 class routes, spawn validity and obsolete API use. Legacy source-v4 report lists 18 polygons, 9 stairs, 27 switches and 27 surface overlays, atlases/audio formats. These are source/data claims, not verified play. D0 independently parsed all nine active JSONs and verified 72/72 static class routes both with and without secret tiles; see D0 Documentation Audit. Unity compile/runtime/device results not available at D0. 
@@ -45,3 +45,4 @@ Traceability: [Requirements Traceability Matrix](Traceability-Matrix.md).
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
+| V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |

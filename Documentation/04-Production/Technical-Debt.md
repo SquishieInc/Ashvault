@@ -1,5 +1,5 @@
 # Technical debt
-Draft · V1.0.0 · 2026-12-17 · pending
+Approved baseline · V1.0.0 · 2026-12-17 · approved by Christian Martin; open decisions remain pending
 | ID | Evidence / debt | Impact | Proposed resolution |
 |---|---|---|---|
 | DEBT-001 | redundant nested project and outdated guides | misleading source | separate approved cleanup, no D0 move |

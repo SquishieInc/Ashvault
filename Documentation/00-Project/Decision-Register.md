@@ -7,23 +7,23 @@
 | Project | Ashvault |
 | Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
 | Version | V1.0.0 |
-| Status | Draft |
+| Status | Approved |
 | Created | 2026-12-17 |
 | Last reviewed | 2026-12-17 |
 | Owner | Production Manager |
-| Approval | Pending — Christian Martin |
-| Dependencies | [DOC-01](Game-Concept.md) V1.0.0 Draft; [DOC-02](../01-Design/GDD.md) V1.0.0 Draft; [DOC-04](../02-Technical/TDD.md) V1.0.0 Draft; [DOC-14](../04-Production/Roadmap.md) V1.0.0 Draft |
+| Approval | Formally approved — Christian Martin, 2026-12-17 (D0 documentation baseline only) |
+| Dependencies | [DOC-01](Game-Concept.md) V1.0.0 Approved; [DOC-02](../01-Design/GDD.md) V1.0.0 Approved; [DOC-04](../02-Technical/TDD.md) V1.0.0 Approved; [DOC-14](../04-Production/Roadmap.md) V1.0.0 Approved |
 | Applicable milestones | P0–P4 |
 
-> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](Source-Register.md) and [decisions](Decision-Register.md).
+> Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](Source-Register.md) and [decisions](Decision-Register.md).
 
 ## Decision authority
-This register records evidence, recommendations, alternatives, implications and approval records. "User-directed" preserves explicit project intent, not a formal sign-off on this new document; "source confirmed" describes the repository, not gameplay acceptance. Open decisions must be approved by Christian Martin before affected implementation; no approval by silence or merge. Keep IDs stable; never remove rejected/superseded decisions, append revised record and affected requirement IDs.
+This register records evidence, recommendations, alternatives, implications and approval records. "User-directed" preserves explicit project intent; formal D0 sign-off does not resolve separate open design decisions; "source confirmed" describes the repository, not gameplay acceptance. Open decisions must be approved by Christian Martin before affected implementation; no approval by silence or merge. Keep IDs stable; never remove rejected/superseded decisions, append revised record and affected requirement IDs.
 
 | ID | Topic | Status | Recommendation | Alternatives | Implications | Dependencies | Approval record |
 |---|---|---|---|---|---|---|---|
-| DEC-001 | Core concept/platform/premium model | User-directed; document approval pending | Original single-player fantasy retro FPS; Windows/macOS Steam and iOS/iPadOS, premium no ads/IAP | Online/live service or ads rejected by existing direction | Keeps offline scope and platform QA | DOC-01/18/20 | User request 23 Nov; retain, no new approval claimed |
-| DEC-002 | Engine/source authority | Source confirmed; document approval pending | Keep root Unity 6000.6.7f1, URP 17.6.0/Input System 1.20.1; leave nested copy untouched | Upgrade patch after validation; separate cleanup PR | Avoids untracked serialization regression | P0, DOC-04 | main/readme + merged PR #1; no production acceptance |
+| DEC-001 | Core concept/platform/premium model | User-directed; documentation approved | Original single-player fantasy retro FPS; Windows/macOS Steam and iOS/iPadOS, premium no ads/IAP | Online/live service or ads rejected by existing direction | Keeps offline scope and platform QA | DOC-01/18/20 | User request 23 Nov; retain, no new approval claimed |
+| DEC-002 | Engine/source authority | Source confirmed; documentation approved | Keep root Unity 6000.6.7f1, URP 17.6.0/Input System 1.20.1; leave nested copy untouched | Upgrade patch after validation; separate cleanup PR | Avoids untracked serialization regression | P0, DOC-04 | main/readme + merged PR #1; no production acceptance |
 | DEC-003 | Brand/legal identity | Open | Use Dreadkiln Games public-facing brand; SquishieInc repository/developer until legal owner confirmed | SquishieInc branding; alternative legal trading name | Store/company attribution, rights and support; no asset move | DOC-01/08/19/20 | Prior brand assets approved generally; Ashvault-specific attribution pending |
 | DEC-004 | Campaign progression | Open | Independent three-map class/scenario adventures with distinct endings; offer next scenario explicitly, no silent carry until approved | Retain current sequential episode advance/carry; allow both via campaign mode | Story, inventory reset, unlock and save rules change; 24 routes remain | P1B, DOC-02/06/09, narrative | Prototype sequential source vs requested scenario endings; Christian approval pending |
 | DEC-005 | Save/continue/retry | Open | One local level-entry checkpoint plus settings, atomic saves and explicit retry | Full mid-level save or multiple slots | Checkpoint reduces complexity; communicated loss of within-level progress; migration | P1B, DOC-06/09 | Pending |
@@ -39,14 +39,15 @@ This register records evidence, recommendations, alternatives, implications and 
 | DEC-015 | Narrative/creative extension | Open | 24 quest outlines, 96 core story beats, text-only intermissions, original fonts/music; distinct authored endings not branching | Voice/localisations or branching in future; smaller approved roster | Asset/translation workload/ratings; preserve user narrative requirement | P1B/P3/P4 DOC-08–13; Narrative Bible | Text and unique stories user-directed; final canon/ratings/access choices pending |
 | DEC-016 | Geometry and art production detail | Open (user-directed thematic layouts/open sky) | Solid/OpenSky/PartialRoof and real apertures with explicit collision/LOS rule; three profiles, 2 pilot maps | Restrict openings to windows/outdoors only; alternative mesh compiler | Renderer/nav/editor compatibility, performance | P2A/P3A, Level and Art Design | User scope retained; schema and art budget pending |
 | DEC-017 | Legacy archive cleanup | Deferred | Preserve all existing nested documentation/source; future standalone migration/cleanup PR with links and explicit approval | Keep permanently read-only or archive after audit | No destructive changes; two source trees confusion | Post P0, DOC-04 | Not authorised now |
-| DEC-018 | Documentation governance | Open | Approve V1.0.0 suite after reading and resolving prerequisite decisions; preserve AV IDs and add permanent requirement IDs | Approve with explicit exceptions or request revision | No P0 production work before D0 acceptance | DOC-14/15/16 | Christian Martin approval pending |
+| DEC-018 | Documentation governance | Approved | Accept V1.0.0 suite; preserve AV IDs and permanent requirement IDs. Resolve open decisions before their affected implementation. | Approve with explicit exceptions or request revision | D0 accepted; P0 planning/validation is next; does not accept gameplay or unresolved decisions | DOC-14/15/16 | Christian Martin, 2026-12-17: “I have reviewed and approved the documents”; reviewed candidate 65796db29f8488c2fe3b0488ce302a30e1dc48c5 |
 
 ## Change history
 | Change | Date | Scope and impact | Status/approval |
 |---|---|---|---|
 | CHG-001 | 2026-11-23 | v4 integration guide extends directional sprites, doors/switches, environment/audio and polygons; prior v3 docs remain historical | Historical prototype, not formal QA |
 | CHG-002 | 2026-11-24 | User added animated thematic text UI/controller/scene transitions (AV-015), class stories (AV-016), up to nine weapons (AV-017), themed layouts/windows/sky (AV-018) | Prior user-directed scope; precise design pending |
-| CHG-003 | 2026-12-17 | D0 initial documentation suite; no source migration or implementation; reconciliation notes in Source Register | Pending review |
+| CHG-003 | 2026-12-17 | D0 initial documentation suite; no source migration or implementation; reconciliation notes in Source Register | Reviewed and approved 2026-12-17 |
+| CHG-004 | 2026-12-17 | Formal D0 approval recorded; V1.0.0 content retained, approval metadata/index/roadmap updated; DEC-003–016 remain open, DEC-017 deferred; no gameplay work | Approved — Christian Martin (documentation only) |
 Future changes record ID, proposer, date, reason, old/new requirement text, related decisions/ADRs, affected documents/versions, migration, tests/baseline, cost/risk, owner decision/time and implementation/evidence link. If rejected, retain status and do not implement.
 
 ## Requirements and acceptance mapping
@@ -60,3 +61,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
+| V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |

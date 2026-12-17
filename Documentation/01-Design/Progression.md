@@ -1,5 +1,5 @@
 # Progression
-Draft V1.0.0 · 2026-12-17 · owner Designer · pending
+Approved baseline V1.0.0 · 2026-12-17 · owner Designer · approved by Christian Martin; open decisions remain pending
 Authority [GDD](GDD.md), [Save](../02-Technical/Save-Persistence.md), [Weapon Bible](../09-Specialist/Weapon-Design-Bible.md), [Narrative](../09-Specialist/Narrative-Design.md).
 At start choose class, scenario and planned difficulty; exactly one usable weapon. Per map find class-specific, authored upgrade anchors; tier I starter, tier II early viable variety, tier III mid specialised, tier IV late capstone proposal. 0–8 found weapons per class, not an obligation to fill all slots. Carry through scenario as approved. No mandatory route demands optional arsenal or XP. Keys reset each level; new run fresh starter, progress/retry policies DEC-004/005.
 Baseline: current code uses two WeaponSpecs, UnlockWeapon grants secondary then +35 ammo on repeated Cache, no persistent slots, RestartMap resets carry. Proposed replacement preserves existing class names/stats until approved. Lock progression against wrong-class gates, duplicate pickup events and unreachable anchors. 

@@ -1,5 +1,5 @@
 # Definition of Done
-Draft V1.0.0 · 2026-12-17 · pending
+Approved baseline V1.0.0 · 2026-12-17 · approved by Christian Martin; open decisions remain pending
 - [ ] Approved plan with IDs, exclusions, dependencies and baseline.
 - [ ] Decisions resolved or explicit authorised exceptions recorded.
 - [ ] Focused diff; original source/asset rights preserved; no unrelated scope.
