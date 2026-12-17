@@ -1,0 +1,62 @@
+# Decision and Change Register
+
+| Field | Value |
+|---|---|
+| Document ID | DOC-17 |
+| Document title | Decision and Change Register |
+| Project | Ashvault |
+| Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
+| Version | V1.0.0 |
+| Status | Draft |
+| Created | 2026-12-17 |
+| Last reviewed | 2026-12-17 |
+| Owner | Production Manager |
+| Approval | Pending — Christian Martin |
+| Dependencies | [DOC-01](Game-Concept.md) V1.0.0 Draft; [DOC-02](../01-Design/GDD.md) V1.0.0 Draft; [DOC-04](../02-Technical/TDD.md) V1.0.0 Draft; [DOC-14](../04-Production/Roadmap.md) V1.0.0 Draft |
+| Applicable milestones | P0–P4 |
+
+> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](Source-Register.md) and [decisions](Decision-Register.md).
+
+## Decision authority
+This register records evidence, recommendations, alternatives, implications and approval records. "User-directed" preserves explicit project intent, not a formal sign-off on this new document; "source confirmed" describes the repository, not gameplay acceptance. Open decisions must be approved by Christian Martin before affected implementation; no approval by silence or merge. Keep IDs stable; never remove rejected/superseded decisions, append revised record and affected requirement IDs.
+
+| ID | Topic | Status | Recommendation | Alternatives | Implications | Dependencies | Approval record |
+|---|---|---|---|---|---|---|---|
+| DEC-001 | Core concept/platform/premium model | User-directed; document approval pending | Original single-player fantasy retro FPS; Windows/macOS Steam and iOS/iPadOS, premium no ads/IAP | Online/live service or ads rejected by existing direction | Keeps offline scope and platform QA | DOC-01/18/20 | User request 23 Nov; retain, no new approval claimed |
+| DEC-002 | Engine/source authority | Source confirmed; document approval pending | Keep root Unity 6000.6.7f1, URP 17.6.0/Input System 1.20.1; leave nested copy untouched | Upgrade patch after validation; separate cleanup PR | Avoids untracked serialization regression | P0, DOC-04 | main/readme + merged PR #1; no production acceptance |
+| DEC-003 | Brand/legal identity | Open | Use Dreadkiln Games public-facing brand; SquishieInc repository/developer until legal owner confirmed | SquishieInc branding; alternative legal trading name | Store/company attribution, rights and support; no asset move | DOC-01/08/19/20 | Prior brand assets approved generally; Ashvault-specific attribution pending |
+| DEC-004 | Campaign progression | Open | Independent three-map class/scenario adventures with distinct endings; offer next scenario explicitly, no silent carry until approved | Retain current sequential episode advance/carry; allow both via campaign mode | Story, inventory reset, unlock and save rules change; 24 routes remain | P1B, DOC-02/06/09, narrative | Prototype sequential source vs requested scenario endings; Christian approval pending |
+| DEC-005 | Save/continue/retry | Open | One local level-entry checkpoint plus settings, atomic saves and explicit retry | Full mid-level save or multiple slots | Checkpoint reduces complexity; communicated loss of within-level progress; migration | P1B, DOC-06/09 | Pending |
+| DEC-006 | Weapon size/tiers/resources | Open (user-directed cap and discovery) | Pilot two classes × three weapons; scale up to 9 per class, tiered finds, caps, viable fallback, enemy affinity matrix | Smaller final roster within cap; different tier/placement allocation or shared ammo | Art and balance budget, placement workload, softlock risks | P1B/P2/P3, DOC-02; Weapon Bible | Cap, class exclusivity and escalating finds user-directed; exact numbers pending |
+| DEC-007 | UI/input/settings/access options | Open (user-directed controller/text focus/transitions) | uGUI + InputSystemUIInputModule; explicit navigation, touch, rebind/sensitivity, reduced motion, gore/volume, no mandatory cursor | UI Toolkit or retain IMGUI for QA only; alternate touch layouts | Focus complexity, device matrix, licensing/fonts, settings | P1B, DOC-09/12 | User direction accepted as scope; precise bindings/options pending |
+| DEC-008 | Architecture extraction and data | Open | Incremental Domain/Application/Infrastructure/Presentation/Editor/testing split with stable IDs and resource adapters | Keep current monolith longer; ScriptableObject authoring vs JSON DTOs | Migration risk/scope, simpler tests, no new packages | P1, DOC-04/05/06 | Pending; ADR-001 proposal |
+| DEC-009 | Sector navigation | Open | Hybrid graph with validated geometry and explicit portals/windows; retain BFS baseline until profiled | NavMesh with tested dynamic links; conservative grid only | Authoring freedom, performance, moving machinery and save compatibility | P2, DOC-04; Level Design | Pending; ADR-002 proposal |
+| DEC-010 | Runtime budgets/device minimum | Open | Use DOC-07 proposed targets pending P0 measurement, benchmark one low/high tier per platform | 30 fps mobile baseline; narrower device support | Visual budget and hardware certification; no unsupported promises | P0/P3/P4 DOC-07/18 | Pending |
+| DEC-011 | Difficulty and numeric balance | Open | Three descriptive presets initially; tune through pilot and finite ammo/hazard tests; retain current stats until signed off | Four presets as prior concept; adaptive assist with explicit approval | Changes route test matrix and combat feel; no hidden scaling | P1/P3, DOC-02/12 | Pending; current source has no difficulty selection |
+| DEC-012 | Commercial release plan/price | Open | Test desktop £9.99/14.99/19.99, mobile £4.99/7.99/9.99, staged desktop then mobile if needed | Simultaneous release or price parity; demo after slice | Revenue uncertain; store work and parity; no launch date | P3/P4 DOC-03/18/20 | Pending |
+| DEC-013 | Licences/name/ratings | Open | Rights evidence for every source, title/trademark clearance, actual content survey, no assumed rating | Replace unverified assets, rename title, adjust content | Release blocker; legal/professional review as needed | DOC-13/19 | Pending |
+| DEC-014 | Privacy/SDKs | Open | Local-only gameplay and settings, no telemetry/account/cloud by default; audit package/API usage | Optional opt-in analytics/cloud separately approved | Legal/store disclosures, security and support workload | DOC-06/19 | No data harvesting in legacy design; exact SDK behaviour pending |
+| DEC-015 | Narrative/creative extension | Open | 24 quest outlines, 96 core story beats, text-only intermissions, original fonts/music; distinct authored endings not branching | Voice/localisations or branching in future; smaller approved roster | Asset/translation workload/ratings; preserve user narrative requirement | P1B/P3/P4 DOC-08–13; Narrative Bible | Text and unique stories user-directed; final canon/ratings/access choices pending |
+| DEC-016 | Geometry and art production detail | Open (user-directed thematic layouts/open sky) | Solid/OpenSky/PartialRoof and real apertures with explicit collision/LOS rule; three profiles, 2 pilot maps | Restrict openings to windows/outdoors only; alternative mesh compiler | Renderer/nav/editor compatibility, performance | P2A/P3A, Level and Art Design | User scope retained; schema and art budget pending |
+| DEC-017 | Legacy archive cleanup | Deferred | Preserve all existing nested documentation/source; future standalone migration/cleanup PR with links and explicit approval | Keep permanently read-only or archive after audit | No destructive changes; two source trees confusion | Post P0, DOC-04 | Not authorised now |
+| DEC-018 | Documentation governance | Open | Approve V1.0.0 suite after reading and resolving prerequisite decisions; preserve AV IDs and add permanent requirement IDs | Approve with explicit exceptions or request revision | No P0 production work before D0 acceptance | DOC-14/15/16 | Christian Martin approval pending |
+
+## Change history
+| Change | Date | Scope and impact | Status/approval |
+|---|---|---|---|
+| CHG-001 | 2026-11-23 | v4 integration guide extends directional sprites, doors/switches, environment/audio and polygons; prior v3 docs remain historical | Historical prototype, not formal QA |
+| CHG-002 | 2026-11-24 | User added animated thematic text UI/controller/scene transitions (AV-015), class stories (AV-016), up to nine weapons (AV-017), themed layouts/windows/sky (AV-018) | Prior user-directed scope; precise design pending |
+| CHG-003 | 2026-12-17 | D0 initial documentation suite; no source migration or implementation; reconciliation notes in Source Register | Pending review |
+Future changes record ID, proposer, date, reason, old/new requirement text, related decisions/ADRs, affected documents/versions, migration, tests/baseline, cost/risk, owner decision/time and implementation/evidence link. If rejected, retain status and do not implement.
+
+## Requirements and acceptance mapping
+| Requirement ID | Classification | Milestone | Requirement | Verification / acceptance |
+|---|---|---|---|---|
+| GOV-REQ-001 | Directed | D0–P4 | No unapproved decision represented as approved; maintain decision, change/approval history and impact before material deviations. | Owner review and change register audit. |
+
+Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceability-Matrix.md).
+
+## Revision history
+| Version | Date | Change | Approval |
+|---|---|---|---|
+| V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |

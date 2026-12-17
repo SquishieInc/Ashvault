@@ -1,0 +1,60 @@
+# Development Roadmap
+
+| Field | Value |
+|---|---|
+| Document ID | DOC-14 |
+| Document title | Development Roadmap |
+| Project | Ashvault |
+| Studio | SquishieInc (repository/development identity); Dreadkiln Games intended public brand, DEC-003 pending |
+| Version | V1.0.0 |
+| Status | Draft |
+| Created | 2026-12-17 |
+| Last reviewed | 2026-12-17 |
+| Owner | Production Manager |
+| Approval | Pending — Christian Martin |
+| Dependencies | [DOC-02](../01-Design/GDD.md) V1.0.0 Draft; [DOC-04](../02-Technical/TDD.md) V1.0.0 Draft; [DOC-15](Milestone-Planning-Acceptance.md) V1.0.0 Draft; [DOC-16](../06-Quality-Assurance/QA-Strategy.md) V1.0.0 Draft; [DOC-17](../00-Project/Decision-Register.md) V1.0.0 Draft |
+| Applicable milestones | P0–P4 |
+
+> Draft proposed specification. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring approval. All new document approval pending. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
+
+## Baseline and gate
+Existing project is a v4 integration prototype. PR #1 merged stabilisation, main b57c373…; source-level camera/listener/range corrections and project checks are not Unity acceptance. The Space roadmap is the historical working plan; this document consolidates it without moving/deleting the old records. AV identifiers preserved (work packages, not requirement IDs). Documentation initialisation is a separate gate D0; no production changes here.
+
+| Phase | Slices and AV packages | Dependency / exit deliverable |
+|---|---|---|
+| D0 | documentation review; decision register; owner approval | All 20 docs, no code change; formal documentation acceptance before P0 development |
+| P0 | AV-001/002 lifecycle, AV-003 source orientation verification; pin baseline, existing validators | D0; 10 cycles, console clean, all 8 classes enter, Reaver 8 angles and first playable map; no new content |
+| P1A | AV-003/004 atlas and two enemy pilots; AV-005/006 AI/combat; AV-007 doors/switches | P0; one complete melee/ranged encounter and three key gates, shared events and data |
+| P1B | AV-015A menu/focus/input, AV-016A narrative data, AV-017A inventory; checkpoint/settings design | P0 and event contract P1A; controller loop, story and weapon pilot (two classes × three weapons), save/retry tests; DEC-004–008 approval |
+| P2A | AV-008 sector geometry/nav; AV-009 moving machinery/traps; AV-018A/B greybox/roof/window | P1 core; castle and natural terrain fixture, physical path/LOS/pit/stairs/window proofs |
+| P2B | AV-017B class pickup anchors, scenario layouts, narrative/encounter route lock | P2A and inventory; reliable planned pickups and routes, all class gates optional |
+| P3A | AV-010 lighting, AV-011 decorations, AV-012 impact/animation effects, AV-013 sound, AV-018C three environment profiles | P1 events/P2 geometry; dressed castle + natural pilot, performance/device captures |
+| P3B | AV-015B/C text menu/transitions; AV-016B three-level story pilot; AV-017C damage/resource tuning | P1B/P2B/P3A; end-to-end polished Cinder Keep scenario, compare two classes; theme and controls |
+| P4A | AV-014 roster/bosses and AV-016C/017D/018D all nine maps, story and weapon expansion | P3 pilot approval; full content matrix and regression, budget/licence review |
+| P4B | release hardening & store submissions, accessibility/save/physical devices | P4A, DOC-18/19; release candidate evidence, store compliance, owner sign-off |
+
+P1A/B design and specification may overlap but shared state contracts precede integration; no phase accepted solely by commits. Preserve original maps as fixtures, never run authoring generators over handmade content without explicit intent. P3 art/audio preparation may start earlier but runtime integration follows dependencies. 
+Content workload: 8 × 3 = 24 class/scenario routes; 8 × 3 × 3 = 72 level introductions + 24 endings = 96 required narrative records if baseline roster retained; 8 × 9 = 72 maximum weapons incl 8 starters, 64 maximum non-starters; 8 × 3 × 8 = 192 maximum primary discovery assignments if every weapon available per scenario (DEC-006). Do not assume all 72 weapons mandatory; user says up to nine. 72 class/map topology cases; difficulty/input/device dimensions additive per test strategy not automatically all Cartesian products.
+Priority P0 blocker; P1–P2 core; P3 cohesive pilot; P4 scale; project user ranked lower priority than small educational titles previously, no release commitments. No schedule or staffing invented. Decision locks before relevant milestone; risk register owns mitigations. 
+## Progress checklist
+- [ ] D0 formal owner approval and unresolved decision dispositions.
+- [ ] P0 Unity compile, editor validators, source check, 10 transitions, camera/listener/materials, upright Reaver, playable map 1.
+- [ ] P1 direction frame mapping, melee/ranged AI/impact and switches; pilot inventory, controller focus, checkpoint/story data.
+- [ ] P2 greyboxes, polygon nav/traps/lifts, real apertures/open sky, anchored pickups, route evidence.
+- [ ] P3 three sky profiles, props/lights/SFX, text menus/transitions, narrative and arsenal tuning; desktop/mobile pilot.
+- [ ] P4 full roster and stories, nine maps complete, all routes, device/save/accessibility/license/store evidence.
+- [ ] Release authorised by Christian Martin.
+No boxes pre-checked based on source presence. Deferred: full branching narrative, true 3D flight, online, procedural maps, cloud saves, voice, achievements, new distribution/monetisation, duplicate-folder cleanup.
+
+## Requirements and acceptance mapping
+| Requirement ID | Classification | Milestone | Requirement | Verification / acceptance |
+|---|---|---|---|---|
+| PROD-REQ-001 | Directed | D0–P4 | Follow dependency-ordered AV packages, no expansion before verified P0 and pilot acceptance. | Planning/acceptance records and gate status. |
+| PROD-REQ-002 | Directed | P0–P4 | Preserve prior accepted baselines and explicit exclusion scope; no completion from commit alone. | Traceability and formal evidence review. |
+
+Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceability-Matrix.md).
+
+## Revision history
+| Version | Date | Change | Approval |
+|---|---|---|---|
+| V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |

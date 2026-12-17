@@ -1,0 +1,2 @@
+# Test evidence
+Store non-sensitive, reproducible reports under phase folders; large binaries via controlled artifacts with durable links, not Unity Library or build products. Record commit, Unity/editor/platform, command, fixture/seed/hash, actual output, captured screenshot/profile and result. No actual runtime evidence created here; existing source reports remain in historical Docs. No signing data or user identifiers in logs.
