@@ -44,6 +44,7 @@ namespace Ashvault
             motor.stepOffset = .42f;  // Climb authored 0.22–0.30 m sector thresholds.
             motor.skinWidth = .06f;
             var eye = new GameObject("Eye / FPS camera");
+            eye.SetActive(false);
             eye.transform.SetParent(transform, false);
             eye.transform.localPosition = Vector3.up * 1.57f;
             View = eye.AddComponent<Camera>();

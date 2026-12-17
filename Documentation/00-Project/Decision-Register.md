@@ -41,6 +41,8 @@ This register records evidence, recommendations, alternatives, implications and 
 | DEC-017 | Legacy archive cleanup | Deferred | Preserve all existing nested documentation/source; future standalone migration/cleanup PR with links and explicit approval | Keep permanently read-only or archive after audit | No destructive changes; two source trees confusion | Post P0, DOC-04 | Not authorised now |
 | DEC-018 | Documentation governance | Approved | Accept V1.0.0 suite; preserve AV IDs and permanent requirement IDs. Resolve open decisions before their affected implementation. | Approve with explicit exceptions or request revision | D0 accepted; P0 planning/validation is next; does not accept gameplay or unresolved decisions | DOC-14/15/16 | Christian Martin, 2026-12-17: “I have reviewed and approved the documents”; reviewed candidate 65796db29f8488c2fe3b0488ce302a30e1dc48c5 |
 
+| DEC-019 | P0 conditional acceptance / P1A scope | Approved with exception | Record owner P0 acceptance, carry P0-UNI-01–06 unverified local evidence forward before P1 acceptance; authorise P1A with current stats and architecture; leave P1B and DEC-003–016 open | Wait for local evidence before P1; or explicitly approve different architecture/balance | No verified runtime passes inferred; P1 acceptance blocked until exception reviewed; no new stats or architectural migration | EX-P0-001, DOC-14/15/16, P0 report | Christian Martin, 2026-12-17: P0 accepted, proceed to P1; selected explicit carry-forward exception and P1A first |
+
 ## Change history
 | Change | Date | Scope and impact | Status/approval |
 |---|---|---|---|
@@ -48,6 +50,7 @@ This register records evidence, recommendations, alternatives, implications and 
 | CHG-002 | 2026-11-24 | User added animated thematic text UI/controller/scene transitions (AV-015), class stories (AV-016), up to nine weapons (AV-017), themed layouts/windows/sky (AV-018) | Prior user-directed scope; precise design pending |
 | CHG-003 | 2026-12-17 | D0 initial documentation suite; no source migration or implementation; reconciliation notes in Source Register | Reviewed and approved 2026-12-17 |
 | CHG-004 | 2026-12-17 | Formal D0 approval recorded; V1.0.0 content retained, approval metadata/index/roadmap updated; DEC-003–016 remain open, DEC-017 deferred; no gameplay work | Approved — Christian Martin (documentation only) |
+| CHG-005 | 2026-12-17 | P0 owner acceptance recorded with EX-P0-001; baseline commit 26720da869c4275b3676644594a9654d8d435d68; P1A first with existing stats and architecture; no other decisions approved | Approved with exception — Christian Martin |
 Future changes record ID, proposer, date, reason, old/new requirement text, related decisions/ADRs, affected documents/versions, migration, tests/baseline, cost/risk, owner decision/time and implementation/evidence link. If rejected, retain status and do not implement.
 
 ## Requirements and acceptance mapping
@@ -62,3 +65,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
 | V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |
+| V1.0.0 | 2026-12-17 | Record DEC-019 and CHG-005 without revising earlier decisions or requirements | Owner approved |

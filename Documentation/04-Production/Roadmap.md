@@ -18,7 +18,7 @@
 > Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
 
 ## Baseline and gate
-Existing project is a v4 integration prototype. PR #1 merged stabilisation, main b57c373…; source-level camera/listener/range corrections and project checks are not Unity acceptance. The Space roadmap is the historical working plan; this document consolidates it without moving/deleting the old records. AV identifiers preserved (work packages, not requirement IDs). Documentation initialisation is a separate gate D0, formally accepted by Christian Martin on 2026-12-17; no production changes here. P0 is the next gate and has not been started or accepted.
+Existing project is a v4 integration prototype. PR #1 merged stabilisation, main b57c373…; source-level camera/listener/range corrections and project checks are not Unity acceptance. The Space roadmap is the historical working plan; this document consolidates it without moving/deleting the old records. AV identifiers preserved (work packages, not requirement IDs). Documentation initialisation is a separate gate D0, formally accepted by Christian Martin on 2026-12-17; no production changes here. P0 is conditionally accepted by Christian Martin (2026-12-17), EX-P0-001; [plan](../05-Planning/P0-Prototype-Stabilisation.md), [candidate report](../06-Quality-Assurance/Acceptance-Reports/P0-Stabilisation-Report.md). Source checks passed; all P0 Unity/manual checks remain unverified and carried forward for review before P1 acceptance. P1A authorised with existing architecture and balance; P1B decisions remain open.
 
 | Phase | Slices and AV packages | Dependency / exit deliverable |
 |---|---|---|
@@ -39,13 +39,13 @@ Priority P0 blocker; P1–P2 core; P3 cohesive pilot; P4 scale; project user ran
 ## Progress checklist
 - [x] D0 formal owner approval (2026-12-17); approved documentation baseline only.
 - [ ] Resolve open decisions before their affected implementation; no approval inferred.
-- [ ] P0 Unity compile, editor validators, source check, 10 transitions, camera/listener/materials, upright Reaver, playable map 1.
+- [x] P0 owner conditional acceptance; source checks passed. EX-P0-001: Unity compile, validators, 10 transitions, camera/listener/materials, upright Reaver and playable map 1 evidence outstanding before P1 acceptance.
 - [ ] P1 direction frame mapping, melee/ranged AI/impact and switches; pilot inventory, controller focus, checkpoint/story data.
 - [ ] P2 greyboxes, polygon nav/traps/lifts, real apertures/open sky, anchored pickups, route evidence.
 - [ ] P3 three sky profiles, props/lights/SFX, text menus/transitions, narrative and arsenal tuning; desktop/mobile pilot.
 - [ ] P4 full roster and stories, nine maps complete, all routes, device/save/accessibility/license/store evidence.
 - [ ] Release authorised by Christian Martin.
-Only D0 documentation acceptance is checked based on explicit owner approval; no gameplay boxes checked based on source presence. Deferred: full branching narrative, true 3D flight, online, procedural maps, cloud saves, voice, achievements, new distribution/monetisation, duplicate-folder cleanup.
+D0 and conditional P0 owner acceptance are checked based on explicit owner approval; no unverified gameplay tests marked passed. Deferred: full branching narrative, true 3D flight, online, procedural maps, cloud saves, voice, achievements, new distribution/monetisation, duplicate-folder cleanup.
 
 ## Requirements and acceptance mapping
 | Requirement ID | Classification | Milestone | Requirement | Verification / acceptance |
@@ -60,3 +60,5 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
 | V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |
+| V1.0.0 | 2026-12-17 | P0 progress annotation and evidence links only; requirements and scope unchanged | D0 approval preserved; P0 acceptance pending |
+| V1.0.0 | 2026-12-17 | P0 owner conditional acceptance EX-P0-001; P1A authorised only; requirements unchanged | Owner accepted exception; P1 pending |

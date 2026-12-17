@@ -2,7 +2,7 @@ name: Ashvault source validation
 
 on:
   push:
-    branches: [main, "audit/**"]
+    branches: [main, "audit/**", "p0/**"]
   pull_request:
   workflow_dispatch:
 
@@ -18,3 +18,5 @@ jobs:
           python-version: "3.12"
       - name: Validate Unity project structure and campaign data
         run: python3 Tools/check_unity_project.py
+      - name: Validate pinned P0 source regressions
+        run: python3 Tools/check_p0_regressions.py

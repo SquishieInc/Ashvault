@@ -15,6 +15,14 @@ namespace Ashvault
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetAtlases() => Atlases.Clear();
 
+        internal static void ReleaseOwnedRuntimeAssets()
+        {
+            foreach (var atlas in Atlases.Values)
+                if (atlas != null)
+                    foreach (var sprite in atlas) if (sprite != null) Destroy(sprite);
+            Atlases.Clear();
+        }
+
         private SpriteRenderer artwork;
         private Transform actor;
         private Sprite[] frames;

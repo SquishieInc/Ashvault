@@ -215,6 +215,7 @@ namespace Ashvault
             mesh.RecalculateNormals();mesh.RecalculateBounds();
             var floor=new GameObject("FLOOR / PIT-CUT TILE MESH / " +
                 (limit==null?"BASE":limit.name));floor.transform.SetParent(parent,false);
+            floor.AddComponent<OwnedRuntimeMesh>().Own(mesh);
             floor.AddComponent<MeshFilter>().sharedMesh=mesh;
             floor.AddComponent<MeshRenderer>().sharedMaterial=material;
             floor.AddComponent<MeshCollider>().sharedMesh=mesh;

@@ -30,11 +30,15 @@ namespace Ashvault
             CurrentMapNumber < CampaignCatalog.MapsPerEpisode;
         public EnemyAI CurrentBoss { get; private set; }
 
+        private bool transitioning;
         private RetroScreen screen;
         private Camera displayCamera;
         private AudioListener menuAudioListener;
         private readonly HashSet<EnemyAI> activeEnemies = new HashSet<EnemyAI>();
         public IEnumerable<EnemyAI> ActiveEnemies => activeEnemies;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetInstance() => Instance = null;
 
         private void Awake()
         {
@@ -73,16 +77,22 @@ namespace Ashvault
         }
         public void StartRun(HeroClass hero)
         {
+            if (transitioning || Phase != GamePhase.ClassSelect ||
+                (int)hero < 0 || (int)hero >= GameCatalog.ClassCount) return;
             SelectedClass = hero;
             CurrentEpisode = SelectedEpisode;
             CurrentMapNumber = 1;
             LoadMap(null);
         }
-        public void RestartMap() => LoadMap(null);
+        public void RestartMap()
+        {
+            if (!transitioning && Player != null && Phase != GamePhase.ClassSelect &&
+                Phase != GamePhase.CampaignComplete) LoadMap(null);
+        }
 
         public void AdvanceLevel()
         {
-            if (Phase != GamePhase.Victory) return;
+            if (transitioning || Phase != GamePhase.Victory) return;
             if (!HasNextMap)
             {
                 Phase = GamePhase.CampaignComplete;
@@ -94,47 +104,83 @@ namespace Ashvault
             LoadMap(carry);
         }
 
-        private void LoadMap(HeroCarry? carry)
+        // Retire only objects owned by this director. Destroy is deferred; disabling
+        // the hierarchy first removes its cameras, collision, audio and updates now.
+        private void RetireCurrentMap()
         {
-            LevelBlueprint level = CampaignCatalog.Load(CurrentEpisode, CurrentMapNumber);
-            if (level == null) { ReturnToClasses(); return; }
-            Time.timeScale = 1f;
-            screen.Unbind();
-            if (WorldRoot != null) Destroy(WorldRoot);
-            if (Player != null) Destroy(Player.gameObject);
-            // Keep the presentation camera/audio listener enabled during map building.
-            // If building fails, the menu still renders and Unity still has a listener.
-            foreach (var camera in FindObjectsByType<Camera>(FindObjectsSortMode.None))
-                if (camera != displayCamera) camera.enabled = false;
-            foreach (var listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
-                if (listener != menuAudioListener) listener.enabled = false;
+            if (screen != null) screen.Unbind();
+            if (Player != null)
+            {
+                Player.gameObject.SetActive(false);
+                Destroy(Player.gameObject);
+            }
+            if (WorldRoot != null)
+            {
+                WorldRoot.SetActive(false);
+                Destroy(WorldRoot);
+            }
+            Player = null;
+            PlayerCamera = null;
+            WorldRoot = null;
+            CurrentBoss = null;
+            Blueprint = null;
+            Map = null;
+            activeEnemies.Clear();
+            ImpactDecal.ClearTracking();
+        }
+
+        private void RestoreMenu()
+        {
             if (displayCamera != null) displayCamera.enabled = true;
             if (menuAudioListener != null) menuAudioListener.enabled = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
 
-            activeEnemies.Clear();
-            CurrentBoss = null;
-            Blueprint = level;
-            Map = new DungeonMap(level);
-            Bronze = Azure = Crimson = false;
-            SecretsFound = Kills = TotalSecrets = TotalEnemies = 0;
-            Phase = GamePhase.Playing;
-            WorldRoot = new GameObject("LEVEL / " + level.id + " / " + level.title);
-            Atmosphere.Configure(level.episode);
-            DungeonBuilder.Build(this, WorldRoot.transform, Map);
+        private void LoadMap(HeroCarry? carry)
+        {
+            if (transitioning) return;
+            transitioning = true;
+            try
+            {
+                Time.timeScale = 1f;
+                Phase = GamePhase.ClassSelect;
+                RetireCurrentMap();
+                RestoreMenu();
+                LevelBlueprint level = CampaignCatalog.Load(CurrentEpisode, CurrentMapNumber);
+                if (level == null) throw new System.InvalidOperationException("Ashvault map not found");
+                Blueprint = level;
+                Map = new DungeonMap(level);
+                Bronze = Azure = Crimson = false;
+                SecretsFound = Kills = TotalSecrets = TotalEnemies = 0;
+                WorldRoot = new GameObject("LEVEL / " + level.id + " / " + level.title);
+                Atmosphere.Configure(level.episode);
+                DungeonBuilder.Build(this, WorldRoot.transform, Map);
 
-            Vector2Int start = Map.Locate('P');
-            var pawn = new GameObject("PLAYER / " + GameCatalog.Title(SelectedClass));
-            pawn.transform.position = Map.World(start.x, start.y) + Vector3.up * .15f;
-            pawn.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
-            Player = pawn.AddComponent<AshPlayer>();
-            Player.Initialize(this, SelectedClass);
-            if (carry.HasValue) Player.RestoreCarry(carry.Value);
-            PlayerCamera = Player.View;
-            // The player's camera owns the sole listener during gameplay.
-            if (menuAudioListener != null) menuAudioListener.enabled = false;
-            screen.Bind(PlayerCamera);
-            Notify(level.intro + " / FIND 3 SIGILS");
-            LockPointer();
+                Vector2Int start = Map.Locate('P');
+                var pawn = new GameObject("PLAYER / " + GameCatalog.Title(SelectedClass));
+                pawn.transform.position = Map.World(start.x, start.y) + Vector3.up * .15f;
+                pawn.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+                Player = pawn.AddComponent<AshPlayer>();
+                Player.Initialize(this, SelectedClass);
+                if (carry.HasValue) Player.RestoreCarry(carry.Value);
+                PlayerCamera = Player.View;
+                // The inactive eye cannot render or register its listener before binding.
+                screen.Bind(PlayerCamera);
+                if (menuAudioListener != null) menuAudioListener.enabled = false;
+                PlayerCamera.gameObject.SetActive(true);
+                Phase = GamePhase.Playing;
+                Notify(level.intro + " / FIND 3 SIGILS");
+                LockPointer();
+            }
+            catch (System.Exception error)
+            {
+                Debug.LogException(error);
+                RetireCurrentMap();
+                Phase = GamePhase.ClassSelect;
+                RestoreMenu();
+            }
+            finally { transitioning = false; }
         }
 
         public void SetPaused(bool paused)
@@ -159,29 +205,23 @@ namespace Ashvault
 
         public void ReturnToClasses()
         {
+            if (transitioning) return;
             Time.timeScale = 1f;
             Phase = GamePhase.ClassSelect;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            if (screen != null) screen.Unbind();
-            if (WorldRoot != null) Destroy(WorldRoot);
-            // Destroy is deferred to the end of the frame; disable the old listener now.
-            if (PlayerCamera != null)
-            {
-                PlayerCamera.enabled = false;
-                var listener = PlayerCamera.GetComponent<AudioListener>();
-                if (listener != null) listener.enabled = false;
-            }
-            if (Player != null) Destroy(Player.gameObject);
-            if (displayCamera != null) displayCamera.enabled = true;
-            if (menuAudioListener != null) menuAudioListener.enabled = true;
-            WorldRoot = null;
-            Player = null;
-            PlayerCamera = null;
-            CurrentBoss = null;
-            Blueprint = null;
-            Map = null;
-            activeEnemies.Clear();
+            RetireCurrentMap();
+            RestoreMenu();
+        }
+
+        private void OnDestroy()
+        {
+            // A rejected duplicate must not release the active director's resources.
+            if (Instance != this) return;
+            RetireCurrentMap();
+            VisualFactory.ReleaseOwnedRuntimeAssets();
+            DirectionalSpriteAnimator.ReleaseOwnedRuntimeAssets();
+            EnvironmentSpriteAnimator.ReleaseOwnedRuntimeAssets();
+            Time.timeScale = 1f;
+            Instance = null;
         }
 
         public void AcquireKey(SigilKey key)

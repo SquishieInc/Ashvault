@@ -1,6 +1,6 @@
 # Test register
 
-V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian Martin; open decisions remain pending. Test cases defined, not implemented or executed. Use exact IDs in future test code/acceptance reports. Existing offline source checker preserved; no prior accepted test IDs identified in reviewed documentation. 
+V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian Martin; open decisions remain pending. Original test cases defined; P0 subset added below with source-only evidence and live checks pending. Use exact IDs in future test code/acceptance reports. Existing offline source checker preserved; no prior accepted test IDs identified in reviewed documentation. 
 
 | Test ID | Requirement | Phase | Method / expected outcome | Current status |
 |---|---|---|---|---|
@@ -63,3 +63,19 @@ V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian M
 | T-MKT-REQ-003 | MKT-REQ-003 | P4 | Release checklist, maintenance record and privacy review. | NOT RUN |
 
 Existing source checker: python3 Tools/check_unity_project.py validates root scene/packages, nine JSON maps, 72 static class routes, spawn markers, obsolete API. Historical report says passes; runtime not verified. Maintain fixed pure fixture hashes where useful after P0; do not fabricate counts.
+
+
+## P0 baseline regression extension
+No existing T-identifiers renumbered. See [plan](../05-Planning/P0-Prototype-Stabilisation.md) for measurable thresholds and execution steps.
+
+| Test ID | Requirement(s) | Implementation / evidence | Status |
+|---|---|---|---|
+| P0-SRC-01 | TDD-REQ-001, QA-REQ-002, PROD-REQ-002 | Tools/check_unity_project.py; [source result](Test-Evidence/P0/Source-Validation.md) | PASS source only |
+| P0-SRC-02 | QA-REQ-002, GDD-REQ-002/003 baseline | Tools/check_p0_regressions.py and p0_baseline.json; [source result](Test-Evidence/P0/Source-Validation.md) | PASS source only |
+| P0-UNI-01 | TDD-REQ-001, CODE-REQ-001, AST-REQ-002 | Existing Editor validation menus + LFS and compile | NOT RUN |
+| P0-UNI-02 | TDD-REQ-002, AUD-REQ-001, PROD-REQ-002 | AshvaultP0SmokeMenu.cs; 10 lifecycle cycles and synthetic carry/boss veto | AUTHORED / NOT RUN |
+| P0-UNI-03 | PERF-REQ-002, TDD-REQ-002, AUD-REQ-001 | Same-map resource count & Profiler | NOT RUN |
+| P0-UNI-04 | ART-REQ-001, MOT-REQ-002 baseline | Eight-angle captures and animation observation | NOT RUN |
+| P0-UNI-05 | GDD-REQ-002/003 baseline, AUD-REQ-001, PROD-REQ-002 | Physical E01_L01 route and mechanics | NOT RUN |
+| P0-UNI-06 | GDD-REQ-002 baseline, QA-REQ-002 | Finale and campaign completion | NOT RUN |
+| P0-GATE-01 | PROD-REQ-001/002, QA-REQ-001/002, GOV-REQ-001 | [Acceptance report](Acceptance-Reports/P0-Stabilisation-Report.md) | CONDITIONAL — EX-P0-001 owner acceptance; P0-UNI-01–06 remain unverified |

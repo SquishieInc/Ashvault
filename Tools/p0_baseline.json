@@ -1,0 +1,43 @@
+{
+  "source_commit": "08637cf467b70112944b0924f7d43647afcb5d4c",
+  "maps": [
+    "E01_L01",
+    "E01_L02",
+    "E01_L03",
+    "E02_L01",
+    "E02_L02",
+    "E02_L03",
+    "E03_L01",
+    "E03_L02",
+    "E03_L03"
+  ],
+  "sha256": {
+    "Assets/Ashvault/Resources/Maps/E01_L01.json": "7209dfcdb673735e9df7f9633ef6c90a14fe13bbaa36bcf396c946c4adb03b65",
+    "Assets/Ashvault/Resources/Maps/E01_L02.json": "66dc1b36ba3313249790f3e4a43e4a6ae13b807d65b35cce8f55682f35cffdb4",
+    "Assets/Ashvault/Resources/Maps/E01_L03.json": "c2f309b518c003b517436b0cd48cac4c3a31bbfcd012916dfb23401c92376c45",
+    "Assets/Ashvault/Resources/Maps/E02_L01.json": "a7ac5d955183a4b439064728fef5c79015e56f52134f4ff2ab4b6b67f07d173e",
+    "Assets/Ashvault/Resources/Maps/E02_L02.json": "122b62b0a5f862b5ffc0e5770d838171a8292ec40e88c355e9d3de101b0ff28b",
+    "Assets/Ashvault/Resources/Maps/E02_L03.json": "38bdde5daae6b39ea32df26aaf021406c152a1184f1df601997a52e4e903b799",
+    "Assets/Ashvault/Resources/Maps/E03_L01.json": "4ed33a2aa383427df16e0e3c6bd9474439d1d9022dc30effdce9de9f3e1e8bcf",
+    "Assets/Ashvault/Resources/Maps/E03_L02.json": "7c853c71ba37303ebe73ac541979d2f6ab5ca2031a90f03b72de89863e1ffbfa",
+    "Assets/Ashvault/Resources/Maps/E03_L03.json": "7faaeae89dfd218eabf527b3daf59c39b55b2bfe0d5c441218f7e4969187b644",
+    "Assets/Ashvault/Scripts/GameTypes.cs": "bd6dd9594b47d051f8528eab3f1aa6465cffea176e99c795761920a4a0b84a81",
+    "Assets/Ashvault/Scripts/EnemyCatalog.cs": "80cbe5a6e6882eea4de910de1d5624255f2f688566d735dc503c173830170bef",
+    "Assets/Ashvault/Scripts/CampaignMap.cs": "cb919841ba0ae231974dc721d23def6f4ddde4b3f638e4c5f26e1341c5186bde",
+    "Assets/Ashvault/Scripts/EnemyAI.cs": "7edd6fce1953d6182d8ce8a217c3dec84d1c66c5fa293ae2ea817722933be383",
+    "Assets/Ashvault/Scripts/WorldObjects.cs": "f769d9f024d1c3e2e1b2c2c85e6200f3fce07d34f2362cc83cc69c359458d161",
+    "Assets/Ashvault/Scripts/AshSwitch.cs": "58e6ae905f80e0276f8139ae26af5c26b7fb8fb22b94c7016f50b9d11ded6974",
+    "Assets/Ashvault/Scripts/SectorMachinery.cs": "daaace52114757ef945a2c6e4d43702a43e24800e5da6507de3aea577088652d",
+    "Assets/Ashvault/Scripts/Projectile.cs": "4464c65086fd23d20e9aa67e0f4ad73983e668d6d1632298e72948526f0b4c72",
+    "Assets/Ashvault/Scripts/PlayerInput.cs": "f929ecbb1d78df6cc9403ac0d52f7bb4472faa43cd55ee8709215d1ff09336b3",
+    "Assets/Ashvault/Scripts/LightingAndDecoration.cs": "359ec12115cb7148d3560775a1f9a75e78739c760b700f7d8b6ac6c0d8b7bdcc",
+    "Assets/Ashvault/Scripts/AshAudio.cs": "2bff6f102836ebea3add05144d1cc4659f5e56235de246901da7fd880b4df4dc",
+    "Assets/Ashvault/Scripts/CombatFeedback.cs": "5e7eba536d8e522f5c58cc0297dfef8b6ac948fa027d7a3c306560b5fcdeaf03",
+    "Packages/manifest.json": "d37503c2c27cd205af47bfb2bc3a199beb2a8473a70b0064d48258a4de51467e",
+    "Packages/packages-lock.json": "73ad397e020f27237ed4fa6f1366c3bd017b8d0da5ff973b199776b063ef0b37",
+    "ProjectSettings/ProjectVersion.txt": "2a88e6864b6f54588287bed3bc6e9260e65bd49498910cca4478770ca8a5d674",
+    "ProjectSettings/ProjectSettings.asset": "e0198bd5bfbda57f1b266f076c9cef28b780807bc7a7469b4bcf6d022f396c32",
+    "ProjectSettings/EditorBuildSettings.asset": "040440421a40338f142bfed02ede903c320f930a20c5a6d3b0fab49f8a6abc62",
+    "Assets/Ashvault/Scenes/Prototype.unity": "5f919874b54eb026f8803df2f838b22447d2bce1863fc1d924145eee1cbf3569"
+  }
+}
