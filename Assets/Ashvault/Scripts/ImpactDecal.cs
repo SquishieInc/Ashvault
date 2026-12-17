@@ -12,6 +12,9 @@ namespace Ashvault
         private const int DesktopMaximum = 64;
         private const int MobileMaximum = 20;
         private static readonly Queue<ImpactDecal> Active = new Queue<ImpactDecal>();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        internal static void ClearTracking() => Active.Clear();
+
         private Material instance;
         private Color tint;
         private float expires, fadesAt;

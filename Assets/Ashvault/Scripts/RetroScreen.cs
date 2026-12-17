@@ -14,7 +14,7 @@ namespace Ashvault
         public void Bind(Camera camera)
         {
             Unbind();
-            attachedCamera = camera;
+            if (camera == null) throw new System.ArgumentNullException(nameof(camera));
             if (lowRes == null)
             {
                 lowRes = new RenderTexture(426, 240, 24, RenderTextureFormat.ARGB32)
@@ -22,8 +22,10 @@ namespace Ashvault
                     name = "Ashvault / 426x240 retro framebuffer",
                     filterMode = FilterMode.Point, antiAliasing = 1, useMipMap = false
                 };
-                lowRes.Create();
             }
+            if (!lowRes.IsCreated() && !lowRes.Create())
+                throw new System.InvalidOperationException("Ashvault framebuffer creation failed");
+            attachedCamera = camera;
             attachedCamera.targetTexture = lowRes;
         }
         public void Unbind()

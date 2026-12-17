@@ -18,7 +18,7 @@
 > Approved V1.0.0 documentation baseline. Directed = explicit user instruction; Baseline = source-confirmed or documented prototype, not runtime acceptance; Proposed = recommendation requiring separate approval. Document approval does not approve unresolved decisions or certify runtime implementation. See [source reconciliation](../00-Project/Source-Register.md) and [decisions](../00-Project/Decision-Register.md).
 
 ## Baseline and gate
-Existing project is a v4 integration prototype. PR #1 merged stabilisation, main b57c373…; source-level camera/listener/range corrections and project checks are not Unity acceptance. The Space roadmap is the historical working plan; this document consolidates it without moving/deleting the old records. AV identifiers preserved (work packages, not requirement IDs). Documentation initialisation is a separate gate D0, formally accepted by Christian Martin on 2026-12-17; no production changes here. P0 is the next gate and has not been started or accepted.
+Existing project is a v4 integration prototype. PR #1 merged stabilisation, main b57c373…; source-level camera/listener/range corrections and project checks are not Unity acceptance. The Space roadmap is the historical working plan; this document consolidates it without moving/deleting the old records. AV identifiers preserved (work packages, not requirement IDs). Documentation initialisation is a separate gate D0, formally accepted by Christian Martin on 2026-12-17; no production changes here. P0 is in progress, not accepted; [plan](../05-Planning/P0-Prototype-Stabilisation.md), [candidate report](../06-Quality-Assurance/Acceptance-Reports/P0-Stabilisation-Report.md). Source checks passed; runtime evidence is pending.
 
 | Phase | Slices and AV packages | Dependency / exit deliverable |
 |---|---|---|
@@ -60,3 +60,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
 | V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |
+| V1.0.0 | 2026-12-17 | P0 progress annotation and evidence links only; requirements and scope unchanged | D0 approval preserved; P0 acceptance pending |

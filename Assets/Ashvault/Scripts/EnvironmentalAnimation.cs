@@ -12,6 +12,14 @@ namespace Ashvault
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetCache() => Cache.Clear();
 
+        internal static void ReleaseOwnedRuntimeAssets()
+        {
+            foreach (var atlas in Cache.Values)
+                if (atlas != null)
+                    foreach (var frame in atlas) if (frame != null) Destroy(frame);
+            Cache.Clear();
+        }
+
         private SpriteRenderer sprite;
         private Sprite[] frames;
         private float speed, offset;

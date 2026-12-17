@@ -1,6 +1,6 @@
 # Requirements traceability matrix
 
-V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending. IDs permanent. Each row links the authoritative requirement and anticipated implementation location (not claims of completion), verification test ID and acceptance evidence path. All production tests NOT RUN; D0 structural checks separately recorded; no accepted implementation inferred. Approved explicit user scope remains directed; engineering proposals require approval. Update row with exact file/test method and evidence commit as implemented. Evidence folder [Test-Evidence](Test-Evidence/README.md).
+V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian Martin (2026-12-17); individual design/implementation decisions remain pending. IDs permanent. Each row links the authoritative requirement and anticipated implementation location (not claims of completion), verification test ID and acceptance evidence path. All production Unity/manual tests NOT RUN; P0 source-only subtests recorded below; D0 structural checks separately recorded; no accepted implementation inferred. Approved explicit user scope remains directed; engineering proposals require approval. Update row with exact file/test method and evidence commit as implemented. Evidence folder [Test-Evidence](Test-Evidence/README.md).
 
 | Requirement ID | Authority | Classification | Gate | Implementation location/status | Test ID | Evidence / status |
 |---|---|---|---|---|---|---|
@@ -61,3 +61,20 @@ V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian M
 | LEG-REQ-002 | [DOC-19](../07-Publishing/Legal-Privacy-Licensing.md) | Directed | P4 | Licensing/Privacy registers (pending verification); verify/plan | T-LEG-REQ-002 | [Evidence](Test-Evidence/README.md) — NOT RUN |
 | MKT-REQ-002 | [DOC-20](../07-Publishing/Marketing-Strategy.md) | Directed | P3–P4 | Market research / store materials (planned); verify/plan | T-MKT-REQ-002 | [Evidence](Test-Evidence/README.md) — NOT RUN |
 | MKT-REQ-003 | [DOC-20](../07-Publishing/Marketing-Strategy.md) | Proposed | P4 | Market research / store materials (planned); verify/plan | T-MKT-REQ-003 | [Evidence](Test-Evidence/README.md) — NOT RUN |
+
+
+## P0 supplemental evidence mapping (2026-12-17)
+This table maps the actual candidate implementation and evidence to the permanent requirement/test IDs above; partial prototype coverage does not close full production requirements.
+
+| Authority requirement | Existing test ID | Candidate source / new test IDs | Evidence |
+|---|---|---|---|
+| TDD-REQ-001 | T-TDD-REQ-001 | Root scene, packages, pinned baseline; P0-SRC-01, P0-UNI-01 | Source PASS; import pending |
+| TDD-REQ-002 | T-TDD-REQ-002 | AshGame, AshPlayer, RetroScreen, OwnedRuntimeMesh; P0-UNI-02/03/04 | NOT RUN |
+| AUD-REQ-001 | T-AUD-REQ-001 | AshGame, AshPlayer (listener ownership); P0-UNI-02/03/05 | NOT RUN |
+| PERF-REQ-002 | T-PERF-REQ-002 | OwnedRuntimeMesh, VisualFactory, DirectionalSpriteAnimator, EnvironmentSpriteAnimator, ImpactDecal, RetroScreen; P0-UNI-03 | NOT RUN |
+| ART-REQ-001 / MOT-REQ-002 | T-ART-REQ-001 / T-MOT-REQ-002 | Existing directional animator; P0-UNI-04 baseline | NOT RUN |
+| GDD-REQ-002 / GDD-REQ-003 | T-GDD-REQ-002 / T-GDD-REQ-003 | Original maps and state-space fixture; P0-SRC-02, P0-UNI-05/06 (baseline) | Source PASS; live pending |
+| QA-REQ-002 | T-QA-REQ-002 | Original checker + Tools/check_p0_regressions.py, CI and Editor smoke; P0-SRC-01/02, P0-UNI-06 | Source PASS; Unity pending |
+| PROD-REQ-001/002; QA-REQ-001; GOV-REQ-001 | T-PROD-REQ-001/002; T-QA-REQ-001; T-GOV-REQ-001 | P0-GATE-01, P0 plan | Formal acceptance blocked |
+
+[Source evidence](Test-Evidence/P0/Source-Validation.md) · [Local acceptance checklist](Test-Evidence/P0/Local-Unity-Checklist.md) · [P0 report](Acceptance-Reports/P0-Stabilisation-Report.md).

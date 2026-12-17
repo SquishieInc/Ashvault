@@ -18,6 +18,13 @@ namespace Ashvault
             Materials.Clear();
         }
 
+        internal static void ReleaseOwnedRuntimeAssets()
+        {
+            foreach (var sprite in Sprites.Values) if (sprite != null) Object.Destroy(sprite);
+            foreach (var material in Materials.Values) if (material != null) Object.Destroy(material);
+            ResetCaches();
+        }
+
         public static Sprite LoadSprite(string name, float pixelsPerUnit = 45f)
         {
             string key = name + ":" + pixelsPerUnit;

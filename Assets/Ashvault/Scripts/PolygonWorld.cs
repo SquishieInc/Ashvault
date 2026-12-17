@@ -160,6 +160,7 @@ namespace Ashvault
             mesh.RecalculateNormals();mesh.RecalculateBounds();
             var go=new GameObject("POLYGON / "+data.kind+" / "+data.id);
             go.transform.SetParent(parent,false);
+            go.AddComponent<OwnedRuntimeMesh>().Own(mesh);
             go.AddComponent<MeshFilter>().sharedMesh=mesh;
             go.AddComponent<MeshRenderer>().sharedMaterial=data.kind=="Solid"?walls:floors;
             go.AddComponent<MeshCollider>().sharedMesh=mesh;
