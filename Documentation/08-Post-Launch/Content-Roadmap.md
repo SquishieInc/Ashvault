@@ -1,0 +1,2 @@
+# Post-launch content roadmap
+Approved baseline · 2026-12-17. Initial release scope in DOC-14. Prioritise stability, compatibility, accessibility, balancing and verified defect fixes. Potential optional expansion episodes, additional weapon art, languages/VO, bonus challenge maps or Steam achievements subject to demand, workload, ratings and explicit decision. No DLC price, microtransactions, seasonal events or service features approved. Evaluate after accepted campaign; use change register and milestone plan.
