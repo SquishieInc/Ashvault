@@ -78,4 +78,4 @@ No existing T-identifiers renumbered. See [plan](../05-Planning/P0-Prototype-Sta
 | P0-UNI-04 | ART-REQ-001, MOT-REQ-002 baseline | Eight-angle captures and animation observation | NOT RUN |
 | P0-UNI-05 | GDD-REQ-002/003 baseline, AUD-REQ-001, PROD-REQ-002 | Physical E01_L01 route and mechanics | NOT RUN |
 | P0-UNI-06 | GDD-REQ-002 baseline, QA-REQ-002 | Finale and campaign completion | NOT RUN |
-| P0-GATE-01 | PROD-REQ-001/002, QA-REQ-001/002, GOV-REQ-001 | [Acceptance report](Acceptance-Reports/P0-Stabilisation-Report.md) | BLOCKED, owner review pending |
+| P0-GATE-01 | PROD-REQ-001/002, QA-REQ-001/002, GOV-REQ-001 | [Acceptance report](Acceptance-Reports/P0-Stabilisation-Report.md) | CONDITIONAL — EX-P0-001 owner acceptance; P0-UNI-01–06 remain unverified |

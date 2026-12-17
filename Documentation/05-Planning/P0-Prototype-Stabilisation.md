@@ -1,6 +1,6 @@
 # P0 — Prototype Stabilisation and Baseline Acceptance
 
-**Plan:** P0 · V1.0.0 · In Review · 2026-12-17 · Owner: Technical Architect / QA Lead · Approval: scope authorised by Christian Martin; implementation and acceptance pending.  
+**Plan:** P0 · V1.0.0 · Conditionally accepted · 2026-12-17 · Owner: Technical Architect / QA Lead · Approval: Christian Martin, EX-P0-001. Source candidate accepted; runtime evidence outstanding.  
 **Baseline:** [D0 approved main](https://github.com/SquishieInc/Ashvault/commit/08637cf467b70112944b0924f7d43647afcb5d4c), Unity 6000.6.7f1, URP 17.6.0, Input System 1.20.1. Root project only; nested historical project is excluded.
 
 ## 1. Objective and authority
@@ -66,8 +66,9 @@ See [P0 acceptance report](../06-Quality-Assurance/Acceptance-Reports/P0-Stabili
 - [ ] Profiler and eight-direction visual checks
 - [ ] Physical route, actual gameplay and finale checks
 - [ ] Review defects, residual risks and acceptance evidence
-- [ ] Christian Martin formal P0 approval; pin accepted commit; authorise P1 separately
+- [x] Christian Martin conditional P0 approval; pin 26720da869c4275b3676644594a9654d8d435d68; P1A authorised separately. EX-P0-001 requires review of P0-UNI-01–06 before P1 acceptance; do not infer test passes.
 
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | V1.0.0 | 2026-12-17 | Initial P0 plan and scoped implementation candidate | In Review; gate pending |
+| V1.0.0 | 2026-12-17 | Conditional owner acceptance with carried local validation (EX-P0-001) | Owner approved with exception |

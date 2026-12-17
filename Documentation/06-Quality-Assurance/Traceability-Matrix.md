@@ -75,6 +75,6 @@ This table maps the actual candidate implementation and evidence to the permanen
 | ART-REQ-001 / MOT-REQ-002 | T-ART-REQ-001 / T-MOT-REQ-002 | Existing directional animator; P0-UNI-04 baseline | NOT RUN |
 | GDD-REQ-002 / GDD-REQ-003 | T-GDD-REQ-002 / T-GDD-REQ-003 | Original maps and state-space fixture; P0-SRC-02, P0-UNI-05/06 (baseline) | Source PASS; live pending |
 | QA-REQ-002 | T-QA-REQ-002 | Original checker + Tools/check_p0_regressions.py, CI and Editor smoke; P0-SRC-01/02, P0-UNI-06 | Source PASS; Unity pending |
-| PROD-REQ-001/002; QA-REQ-001; GOV-REQ-001 | T-PROD-REQ-001/002; T-QA-REQ-001; T-GOV-REQ-001 | P0-GATE-01, P0 plan | Formal acceptance blocked |
+| PROD-REQ-001/002; QA-REQ-001; GOV-REQ-001 | T-PROD-REQ-001/002; T-QA-REQ-001; T-GOV-REQ-001 | P0-GATE-01, P0 plan | Conditional owner acceptance — EX-P0-001; local verification carried |
 
 [Source evidence](Test-Evidence/P0/Source-Validation.md) · [Local acceptance checklist](Test-Evidence/P0/Local-Unity-Checklist.md) · [P0 report](Acceptance-Reports/P0-Stabilisation-Report.md).
