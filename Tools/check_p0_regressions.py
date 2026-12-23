@@ -54,9 +54,26 @@ def has_exit(data, states):
 
 class BaselineTests(unittest.TestCase):
     def test_fixed_source_fingerprints(self):
+        # Preserve the original P0 fixture and verify both historical and current
+        # fingerprints for the explicitly authorised P1A source changes.
+        changes_path = ROOT / "Tools/p1a_source_changes.json"
+        changes = (json.loads(changes_path.read_text(encoding="utf-8"))["changed_p0_fingerprints"]
+                   if changes_path.is_file() else {})
+        allowed = {"Assets/Ashvault/Scripts/" + name for name in
+                   ("EnemyAI.cs", "WorldObjects.cs", "AshSwitch.cs", "Projectile.cs")}
+        self.assertTrue(set(changes) <= allowed, "Unexpected historical hash exception")
+        self.assertTrue(set(changes) <= set(FIXTURE["sha256"]))
         for path, expected in FIXTURE["sha256"].items():
             with self.subTest(path=path):
-                self.assertEqual(digest(ROOT / path), expected)
+                if path in changes:
+                    change = changes[path]
+                    self.assertEqual(change["p0_sha256"], expected)
+                    archive = ROOT / "Tools/Baselines/P0" / (Path(path).name + ".txt")
+                    self.assertEqual(change["p0_archive"], str(archive.relative_to(ROOT)))
+                    self.assertEqual(digest(archive), expected)
+                    self.assertEqual(digest(ROOT / path), change["candidate_sha256"])
+                else:
+                    self.assertEqual(digest(ROOT / path), expected)
 
     def test_144_class_routes_and_72_class_pickup_anchors(self):
         for name in FIXTURE["maps"]:

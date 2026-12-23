@@ -40,67 +40,91 @@ namespace Ashvault
         }
     }
 
+    // Visual child moves; original collider remains at the authored cell.
+    internal static class GateVisual
+    {
+        public static Transform Create(GameObject barrier)
+        {
+            var original = barrier.GetComponent<MeshRenderer>();
+            var filter = barrier.GetComponent<MeshFilter>();
+            var panel = new GameObject("MOVING / SEAL VISUAL");
+            panel.transform.SetParent(barrier.transform, false);
+            panel.AddComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
+            var renderer = panel.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials = original.sharedMaterials;
+            renderer.shadowCastingMode = original.shadowCastingMode;
+            renderer.receiveShadows = original.receiveShadows;
+            original.enabled = false;
+            return panel.transform;
+        }
+    }
+
     public sealed class LockedDoor : MonoBehaviour, IUsable
     {
+        private AshGame owner;
         private DungeonMap map;
         private int x, z;
         private char symbol;
-        private bool opening;
+        private bool opening, opened;
         private float started;
-        private Vector3 closedPosition;
         private Collider barrier;
+        private Transform movingVisual;
         private float openedAmount;
         public float OpenAmount => openedAmount;
         public bool IsOpening => opening;
+        public bool IsOpen => opened;
+        public char Symbol => symbol;
         private const float TileSlide = DungeonMap.Tile*1.25f;
         public bool Matches(int cellX,int cellZ) => x==cellX && z==cellZ;
 
         public void Configure(AshGame game, DungeonMap level, int cellX, int cellZ, char gate)
         {
-            map = level; x = cellX; z = cellZ; symbol = gate;
-            closedPosition = transform.position;
+            owner = game; map = level; x = cellX; z = cellZ; symbol = gate;
             barrier = GetComponent<Collider>();
+            if (symbol != 'A') movingVisual = GateVisual.Create(gameObject);
         }
 
-        public void Use(AshPlayer actor)
+        public void Use(AshPlayer actor) => TryOpen(actor);
+
+        public bool TryOpen(AshPlayer actor)
         {
-            if (opening) return;
-            string needed = symbol == 'B' ? "BRONZE" : symbol == 'A' ? "AZURE" :
-                symbol == 'C' ? "CRIMSON" : "ALL THREE";
-            if (symbol == 'B' && !actor.Owner.Bronze ||
-                symbol == 'A' && !actor.Owner.Azure ||
-                symbol == 'C' && !actor.Owner.Crimson ||
-                symbol == 'Z' && !(actor.Owner.Bronze && actor.Owner.Azure && actor.Owner.Crimson))
+            if (!PilotCombatRules.CurrentActor(owner, actor) || owner.Map != map ||
+                !gameObject.activeInHierarchy) return false;
+            int keys = PilotCombatRules.KeyMask(owner.Bronze, owner.Azure, owner.Crimson);
+            if (!PilotCombatRules.GateAllowed(symbol, keys, actor.Kind))
             {
-                actor.Owner.Notify("SEALED: " + needed + " SIGIL REQUIRED");
+                string needed = symbol == 'B' ? "BRONZE" : symbol == 'A' ? "AZURE" :
+                    symbol == 'C' ? "CRIMSON" : "ALL THREE";
+                if (symbol >= '1' && symbol <= '8')
+                    owner.Notify("SEALED: " + GameCatalog.Title((HeroClass)(symbol - '1')) + " PATH");
+                else owner.Notify("SEALED: " + needed + " SIGIL REQUIRED");
                 AshAudio.OneShot("door_locked",transform.position,.42f);
-                return;
+                return false;
             }
-            if (symbol >= '1' && symbol <= '8' && (int)actor.Kind != symbol - '1')
-            {
-                actor.Owner.Notify("SEALED: " + GameCatalog.Title((HeroClass)(symbol - '1')) + " PATH");
-                AshAudio.OneShot("door_locked",transform.position,.42f);
-                return;
-            }
+            if (opening || opened) return true;
             opening = true;
             started = Time.time;
-            actor.Owner.Notify("THE STONE SEAL RISES");
+            owner.Notify("THE STONE SEAL RISES");
             AshAudio.OneShot("door_open",transform.position,.9f);
+            return true;
         }
 
         private void Update()
         {
-            if (!opening) return;
-            float percent = Mathf.Clamp01((Time.time - started) / 1.05f);
+            if (!opening || owner == null || owner.Phase != GamePhase.Playing || owner.Map != map) return;
+            float percent = Mathf.Clamp01((Time.time - started) / PilotCombatRules.GateDuration);
             openedAmount = Mathf.SmoothStep(0f, 1f, percent);
-            if (symbol == 'A')
-                transform.position = closedPosition; // Two visual wings open sideways.
-            else if (symbol == 'C')
-                transform.position = closedPosition + Vector3.right * (TileSlide * openedAmount);
-            else transform.position = closedPosition + Vector3.up * (5.25f * openedAmount);
+            // Azure wings are animated by SplitDoorFacade; all colliders stay put.
+            if (movingVisual != null)
+            {
+                Vector3 displacement = symbol == 'C' ? Vector3.right * (TileSlide * openedAmount) :
+                    Vector3.up * (5.25f * openedAmount);
+                movingVisual.localPosition = transform.InverseTransformVector(displacement);
+            }
             if (percent < 1f) return;
             barrier.enabled = false;
             map.Unseal(x, z);
+            opened = true; opening = false;
             enabled = false;
         }
     }
@@ -111,28 +135,32 @@ namespace Ashvault
         private int x, z;
         private bool opening;
         private float started;
-        private Vector3 closedPosition;
+        private Collider barrier;
+        private Transform movingVisual;
+        private AshGame owner;
 
         public void Configure(DungeonMap grid, int cellX, int cellZ)
         {
             map = grid; x = cellX; z = cellZ;
-            closedPosition = transform.position;
+            owner = AshGame.Instance;
+            barrier = GetComponent<Collider>();
+            movingVisual = GateVisual.Create(gameObject);
         }
         public void Use(AshPlayer actor)
         {
-            if (opening) return;
+            if (opening || !PilotCombatRules.CurrentActor(owner, actor) || owner.Map != map) return;
             opening = true;
             started = Time.time;
-            actor.Owner.CollectSecret();
+            owner.CollectSecret();
             AshAudio.OneShot("secret_reveal",transform.position,.82f);
         }
         private void Update()
         {
-            if (!opening) return;
+            if (!opening || owner == null || owner.Phase != GamePhase.Playing || owner.Map != map) return;
             float percent = Mathf.Clamp01((Time.time - started) / .9f);
-            transform.position = closedPosition + Vector3.up * (5.8f * percent);
+            movingVisual.localPosition = transform.InverseTransformVector(Vector3.up * (5.8f * percent));
             if (percent < 1f) return;
-            GetComponent<Collider>().enabled = false;
+            barrier.enabled = false;
             map.Unseal(x, z);
             enabled = false;
         }

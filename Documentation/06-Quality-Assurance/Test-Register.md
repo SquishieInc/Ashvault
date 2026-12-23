@@ -79,3 +79,17 @@ No existing T-identifiers renumbered. See [plan](../05-Planning/P0-Prototype-Sta
 | P0-UNI-05 | GDD-REQ-002/003 baseline, AUD-REQ-001, PROD-REQ-002 | Physical E01_L01 route and mechanics | NOT RUN |
 | P0-UNI-06 | GDD-REQ-002 baseline, QA-REQ-002 | Finale and campaign completion | NOT RUN |
 | P0-GATE-01 | PROD-REQ-001/002, QA-REQ-001/002, GOV-REQ-001 | [Acceptance report](Acceptance-Reports/P0-Stabilisation-Report.md) | CONDITIONAL — EX-P0-001 owner acceptance; P0-UNI-01–06 remain unverified |
+
+## P1A pilot regression extension
+Existing tests and P0 identifiers retained; P1A is not accepted.
+| Test ID | Requirement(s) | Method and status |
+|---|---|---|
+| P1A-SRC-01 | QA-REQ-002, PROD-REQ-002, TDD-REQ-001 | Original source checker and six P0 methods; PASS source only |
+| P1A-SRC-02 | ART-REQ-001, MOT-REQ-002, GDD-REQ-002/005 | Five P1A source methods, 32 directions, 136 atlas cells, 768 gate cases; PASS source only |
+| P1A-UNI-01 | GDD-REQ-005, MOT-REQ-002 | P1A Editor probe, real helper and synthetic actor fixture; AUTHORED / NOT RUN |
+| P1A-UNI-02 | GDD-REQ-002, AUD-REQ-001 | Actual gate component probe and manual route; AUTHORED / NOT RUN |
+| P1A-UNI-03 | ART-REQ-001, MOT-REQ-002 | Eight-angle/pose/impact frames; NOT RUN |
+| P1A-UNI-04 | GDD-REQ-005 | Physical combat and obstruction, blast/charge/boss; NOT RUN |
+| P1A-UNI-05 | GDD-REQ-002, QA-REQ-002, PROD-REQ-002 | Physical route and P0 local verification (EX-P0-001); NOT RUN |
+| P1A-GATE-01 | QA-REQ-001/002, PROD-REQ-001/002, GOV-REQ-001 | Owner review; BLOCKED |
+[Plan](../05-Planning/P1A-Combat-Directional-Gates.md) · [Source](Test-Evidence/P1A/Source-Validation.md) · [Runbook](Test-Evidence/P1A/Local-Unity-Checklist.md).
