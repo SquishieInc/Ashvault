@@ -78,3 +78,13 @@ This table maps the actual candidate implementation and evidence to the permanen
 | PROD-REQ-001/002; QA-REQ-001; GOV-REQ-001 | T-PROD-REQ-001/002; T-QA-REQ-001; T-GOV-REQ-001 | P0-GATE-01, P0 plan | Conditional owner acceptance — EX-P0-001; local verification carried |
 
 [Source evidence](Test-Evidence/P0/Source-Validation.md) · [Local acceptance checklist](Test-Evidence/P0/Local-Unity-Checklist.md) · [P0 report](Acceptance-Reports/P0-Stabilisation-Report.md).
+
+## P1A pilot evidence (2026-12-23)
+| Existing requirement | Candidate implementation / verification | Evidence status |
+|---|---|---|
+| GDD-REQ-005, MOT-REQ-002 | PilotAttackClock, PilotCombatRules, EnemyAI, DirectionalSpriteAnimator, Projectile; P1A-SRC-02 / UNI-01/03/04 | Source PASS; Unity NOT RUN |
+| GDD-REQ-002, AUD-REQ-001 | LockedDoor, SecretWall, AshSwitch; P1A-SRC-02 / UNI-02/05 | Source PASS; Unity NOT RUN |
+| ART-REQ-001 | Existing Reaver and Cultist atlases via FrameRect and DirectionIndex; P1A-SRC-02 / UNI-03 | Source PASS; visual NOT RUN |
+| QA-REQ-002, PROD-REQ-002, TDD-REQ-001 | P0 tests, preserved historical hashes + P1A fingerprints; P1A-SRC-01 / UNI-05 | Source PASS; EX-P0-001 local checks unverified |
+| QA-REQ-001, PROD-REQ-001, GOV-REQ-001 | P1A plan and acceptance report; P1A-GATE-01 | BLOCKED owner acceptance |
+[Source evidence](Test-Evidence/P1A/Source-Validation.md) · [P1A report](Acceptance-Reports/P1A-Pilot-Report.md).

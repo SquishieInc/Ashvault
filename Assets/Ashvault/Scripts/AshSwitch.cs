@@ -12,6 +12,8 @@ namespace Ashvault
         private float started;
         private Vector3 initial;
         private Material idle, activated;
+        public LockedDoor Target => target;
+        public bool IsPressed => pressed;
 
         public static void Create(Transform root, DungeonMap map, DoorSwitchData data, LockedDoor door)
         {
@@ -27,6 +29,7 @@ namespace Ashvault
             plate.transform.SetParent(body.transform,false);
             plate.transform.localScale=new Vector3(.34f,.66f,.30f);
             plate.transform.localPosition=new Vector3(0,0,-.64f);
+            plate.GetComponent<Collider>().enabled = false;
             Destroy(plate.GetComponent<Collider>());
             plate.GetComponent<Renderer>().sharedMaterial=VisualFactory.StoneMaterial("door_runes",new Color(.93f,.50f,.25f));
             var signal=GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -34,6 +37,7 @@ namespace Ashvault
             signal.transform.SetParent(body.transform,false);
             signal.transform.localPosition=new Vector3(0,.30f,-.66f);
             signal.transform.localScale=new Vector3(.20f,.12f,.12f);
+            signal.GetComponent<Collider>().enabled = false;
             Destroy(signal.GetComponent<Collider>());
             var sw=body.AddComponent<AshSwitch>();
             sw.target=door;
@@ -47,8 +51,7 @@ namespace Ashvault
         public void Use(AshPlayer actor)
         {
             if (actor == null || target == null || pressed) return;
-            target.Use(actor); // The door still checks class and required keys.
-            if (!target.IsOpening) return;
+            if (!target.TryOpen(actor)) return; // Door is the sole eligibility authority.
             pressed=true;
             started=Time.time;
             if (lamp!=null)lamp.sharedMaterial=activated;
@@ -89,6 +92,7 @@ namespace Ashvault
             child.transform.localPosition=new Vector3(x,0,0);
             child.transform.localScale=new Vector3(.5f,1f,1f);
             child.GetComponent<MeshRenderer>().sharedMaterial=mat;
+            child.GetComponent<Collider>().enabled = false;
             Destroy(child.GetComponent<Collider>());
             return child.transform;
         }

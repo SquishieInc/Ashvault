@@ -51,6 +51,7 @@ This register records evidence, recommendations, alternatives, implications and 
 | CHG-003 | 2026-12-17 | D0 initial documentation suite; no source migration or implementation; reconciliation notes in Source Register | Reviewed and approved 2026-12-17 |
 | CHG-004 | 2026-12-17 | Formal D0 approval recorded; V1.0.0 content retained, approval metadata/index/roadmap updated; DEC-003–016 remain open, DEC-017 deferred; no gameplay work | Approved — Christian Martin (documentation only) |
 | CHG-005 | 2026-12-17 | P0 owner acceptance recorded with EX-P0-001; baseline commit 26720da869c4275b3676644594a9654d8d435d68; P1A first with existing stats and architecture; no other decisions approved | Approved with exception — Christian Martin |
+| CHG-006 | 2026-12-23 | Owner reconfirmed EX-P0-001 and P1A first using current stats/architecture. P1A candidate implements directed GDD-REQ-002/005, MOT-REQ-002 with existing sprites and solid obstruction; no P1B approvals | Authorised scope; implementation acceptance pending |
 Future changes record ID, proposer, date, reason, old/new requirement text, related decisions/ADRs, affected documents/versions, migration, tests/baseline, cost/risk, owner decision/time and implementation/evidence link. If rejected, retain status and do not implement.
 
 ## Requirements and acceptance mapping
@@ -66,3 +67,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
 | V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |
 | V1.0.0 | 2026-12-17 | Record DEC-019 and CHG-005 without revising earlier decisions or requirements | Owner approved |
+| V1.0.0 | 2026-12-23 | CHG-006 reconfirmation and candidate scope | P1A scope authorised, acceptance pending |

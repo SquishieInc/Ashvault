@@ -1,0 +1,27 @@
+{
+  "p0_source_commit": "26720da869c4275b3676644594a9654d8d435d68",
+  "p0_merge_commit": "fb4d624c6af3b68bc2fd48eeb9bccce3ae6b1795",
+  "authorisation": "DEC-019: P1A directed combat and gates; no data changes",
+  "changed_p0_fingerprints": {
+    "Assets/Ashvault/Scripts/EnemyAI.cs": {
+      "p0_archive": "Tools/Baselines/P0/EnemyAI.cs.txt",
+      "p0_sha256": "7edd6fce1953d6182d8ce8a217c3dec84d1c66c5fa293ae2ea817722933be383",
+      "candidate_sha256": "a4eb6894cec321d5da07ec85d50020104906aec7f14e55cabf90cde3565f5e21"
+    },
+    "Assets/Ashvault/Scripts/WorldObjects.cs": {
+      "p0_archive": "Tools/Baselines/P0/WorldObjects.cs.txt",
+      "p0_sha256": "f769d9f024d1c3e2e1b2c2c85e6200f3fce07d34f2362cc83cc69c359458d161",
+      "candidate_sha256": "4e2ced267bdde413aa9a5f6f15c48d6688db2d49a7526f1e963f152ba389aac2"
+    },
+    "Assets/Ashvault/Scripts/AshSwitch.cs": {
+      "p0_archive": "Tools/Baselines/P0/AshSwitch.cs.txt",
+      "p0_sha256": "58e6ae905f80e0276f8139ae26af5c26b7fb8fb22b94c7016f50b9d11ded6974",
+      "candidate_sha256": "a2e777b87c5f0e89cc3c1bf8f5aa35fb484b9579d2395ca2b89a71332815a5d0"
+    },
+    "Assets/Ashvault/Scripts/Projectile.cs": {
+      "p0_archive": "Tools/Baselines/P0/Projectile.cs.txt",
+      "p0_sha256": "4464c65086fd23d20e9aa67e0f4ad73983e668d6d1632298e72948526f0b4c72",
+      "candidate_sha256": "51aa2805333a9638113a14844a11d937b2fa607f9050f200bdad7efcd68005d3"
+    }
+  }
+}

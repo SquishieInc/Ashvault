@@ -25,10 +25,12 @@ namespace Ashvault
         private Vector3 lastKnown, patrolTarget, chargeHeading;
         private bool patrol, heard, chargeConnected;
         private float alertUntil, nextAttack, nextPath, nextPatrol, fallSpeed, windupEnds, chargeEnds, flashUntil;
-        private float queuedImpactTime;
+        private readonly PilotAttackClock attackClock = new PilotAttackClock();
         private Vector3 queuedTarget;
-        private float queuedDistance;
-        private bool queuedAttack;
+        private AshPlayer queuedPlayer;
+        private GameObject queuedWorld;
+        public bool AttackPending => attackClock.Pending;
+        public int ResolvedAttackCount { get; private set; }
         private float strafeSign = 1f;
         private int nextPathIndex, attackCounter, minionSummons;
         private readonly List<Vector3> route = new List<Vector3>();
@@ -54,6 +56,13 @@ namespace Ashvault
             nextPath = Time.time + ((spawn.x + spawn.y) % 7) * .07f;
             if (sprite != null) ApplyTint(Spec.Tint);
             game.TrackEnemy(this);
+        }
+
+        private void OnDisable()
+        {
+            attackClock.Cancel();
+            queuedPlayer = null; queuedWorld = null;
+            if (directional != null) directional.CancelAttack();
         }
 
         private void OnDestroy()
@@ -94,10 +103,17 @@ namespace Ashvault
         {
             if (game == null || game.Phase != GamePhase.Playing || game.Player == null || Health <= 0) return;
             float now = Time.time;
-            if (queuedAttack && now >= queuedImpactTime)
+            if (attackClock.TryConsume(now))
             {
-                queuedAttack = false;
-                ApplyAttack(queuedTarget,queuedDistance);
+                if (directional != null) directional.MarkImpact();
+                if (queuedWorld == game.WorldRoot && queuedPlayer == game.Player &&
+                    PilotCombatRules.CurrentActor(game, queuedPlayer))
+                {
+                    ResolvedAttackCount++;
+                    ApplyAttack(queuedTarget);
+                }
+                queuedPlayer = null; queuedWorld = null;
+                if (game.Phase != GamePhase.Playing) return;
             }
             if (sprite != null && now >= flashUntil && sprite.color != Spec.Tint)
                 ApplyTint(Spec.Tint);
@@ -129,7 +145,9 @@ namespace Ashvault
             if (Awareness == EnemyAwareness.Charging)
             {
                 GravityMove(chargeHeading * (Spec.MoveSpeed * 3.1f));
-                if (!chargeConnected && Vector3.Distance(game.Player.transform.position, transform.position) < 2.5f)
+                if (!chargeConnected && Vector3.Distance(game.Player.transform.position, transform.position) < 2.5f &&
+                    PilotCombatRules.ClearLine(transform.position + Vector3.up * 1.15f,
+                        game.Player.transform.position + Vector3.up, game.Player.transform))
                 {
                     game.Player.TakeDamage(Spec.Damage);
                     chargeConnected = true;
@@ -137,10 +155,10 @@ namespace Ashvault
                 if (now >= chargeEnds) Awareness = EnemyAwareness.Hunting;
                 return;
             }
-            if (visible && distance <= Spec.AttackRange && now >= nextAttack)
+            if (visible && distance <= Spec.AttackRange && now >= nextAttack && !attackClock.Pending)
             {
                 Face(aim - transform.position);
-                ExecuteAttack(aim, distance);
+                ExecuteAttack(aim);
                 nextAttack = now + Spec.Cooldown * (Phase == 3 ? .65f : Phase == 2 ? .82f : 1f);
             }
             Vector3 destination;
@@ -235,28 +253,34 @@ namespace Ashvault
             motor.Move((planar + Vector3.up * fallSpeed) * Time.deltaTime);
         }
 
-        private void ExecuteAttack(Vector3 target, float distance)
+        private void ExecuteAttack(Vector3 target)
         {
-            if (directional != null) directional.PlayAttack();
+            float delay = IsBoss ? PilotCombatRules.BossImpactDelay : PilotCombatRules.NormalImpactDelay;
+            if (!PilotCombatRules.CurrentActor(game, game.Player) || !attackClock.TryBegin(Time.time, delay)) return;
+            queuedPlayer = game.Player; queuedWorld = game.WorldRoot;
+            if (directional != null) directional.PlayAttack(delay);
             CombatFeedback.Spawn(transform.position + Vector3.up * (Spec.VisualHeight * .65f),
                 Spec.Tint, IsBoss);
-            queuedTarget=target;queuedDistance=distance;
-            queuedImpactTime=Time.time + (IsBoss ? .34f : .20f);
-            queuedAttack=true;
+            queuedTarget = target;
             AshAudio.OneShot(Spec.Attack == EnemyAttack.Claw || Spec.Attack == EnemyAttack.Charge ?
                 "reaver_attack" : "bolt_cast",transform.position,IsBoss ? .85f : .55f);
         }
 
-        private void ApplyAttack(Vector3 target,float distance)
+        private void ApplyAttack(Vector3 target)
         {
-            if (Health <= 0 || game == null || game.Phase != GamePhase.Playing || game.Player == null)return;
+            if (Health <= 0 || game == null || !PilotCombatRules.CurrentActor(game, game.Player) ||
+                game.WorldRoot == null || !transform.IsChildOf(game.WorldRoot.transform)) return;
             attackCounter++;
+            // Retain aim snapshot; validate live target and obstruction at impact.
+            Vector3 eye = transform.position + Vector3.up * 1.15f;
+            Vector3 liveTarget = game.Player.transform.position + Vector3.up;
+            float tolerance = Spec.Attack == EnemyAttack.Claw ? .2f : 0f;
+            if (Vector3.Distance(eye, liveTarget) > Spec.AttackRange + tolerance ||
+                !PilotCombatRules.ClearLine(eye, liveTarget, game.Player.transform)) return;
             switch (Spec.Attack)
             {
                 case EnemyAttack.Claw:
-                    if (HasSight(out _, out float currentDistance) &&
-                        currentDistance <= Spec.AttackRange + .2f)
-                        game.Player.TakeDamage(Spec.Damage);
+                    game.Player.TakeDamage(Spec.Damage);
                     break;
                 case EnemyAttack.Charge:
                     chargeHeading = target - transform.position;
@@ -274,7 +298,7 @@ namespace Ashvault
                     break;
                 case EnemyAttack.BossPattern:
                     if (Phase >= 2 && attackCounter % 3 == 0)
-                        BossHazard.Create(game, game.Player.transform.position, Spec.Damage + Phase * 5,
+                        BossHazard.Create(game, this, game.Player.transform.position, Spec.Damage + Phase * 5,
                             Phase == 3 ? 3.5f : 2.9f);
                     else Shoot(target, Phase >= 2 ? 5 : 3, Phase >= 2 ? 12f : 10f);
                     break;
@@ -289,9 +313,12 @@ namespace Ashvault
             for (int i = 0; i < count; i++)
             {
                 Vector3 direction = Quaternion.AngleAxis((i - middle) * spread, Vector3.up) * aim;
-                Projectile.CreateEnemy(start + direction * (IsBoss ? 1.0f : .6f),
+                Vector3 muzzle = start + direction * (IsBoss ? 1.0f : .6f);
+                // A blocked muzzle cannot skip geometry: launch at source instead.
+                if (!PilotCombatRules.ClearMuzzle(start, muzzle, transform)) muzzle = start;
+                Projectile.CreateEnemy(muzzle,
                     direction, Spec.Damage, Spec.ProjectileSpeed,
-                    Spec.IsBoss ? Spec.Tint : Color.white);
+                    Spec.IsBoss ? Spec.Tint : Color.white, this);
             }
         }
 
@@ -322,7 +349,9 @@ namespace Ashvault
 
         public void TakeDamage(int amount, AshPlayer source = null)
         {
-            if (Health <= 0) return;
+            if (Health <= 0 || !isActiveAndEnabled || game == null || game.Phase != GamePhase.Playing ||
+                game.WorldRoot == null || !transform.IsChildOf(game.WorldRoot.transform) ||
+                (source != null && !PilotCombatRules.CurrentActor(game, source))) return;
             Health = Mathf.Max(0, Health - Mathf.Max(1, amount));
             if (directional != null) directional.PlayHurt();
             AshAudio.OneShot(Health <= 0 ? (IsBoss ? "boss_death" : "enemy_death") : "enemy_hurt",
@@ -338,7 +367,8 @@ namespace Ashvault
             if (Health <= 0)
             {
                 Awareness = EnemyAwareness.Dead;
-                queuedAttack = false;
+                attackClock.Cancel();
+                queuedPlayer = null; queuedWorld = null;
                 IsVisuallyMoving = false;
                 if (directional != null) directional.PlayDeath();
                 if (motor != null) motor.enabled = false;
@@ -425,9 +455,10 @@ namespace Ashvault
     public sealed class BossHazard : MonoBehaviour
     {
         private AshGame owner;
+        private EnemyAI source;
         private float triggeredAt, radius;
         private int damage;
-        public static void Create(AshGame game, Vector3 location, int damage, float radius)
+        public static void Create(AshGame game, EnemyAI source, Vector3 location, int damage, float radius)
         {
             var marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             marker.name = "BOSS / TELEGRAPHED GROUND BURST";
@@ -435,15 +466,17 @@ namespace Ashvault
             var cell = game.Map.ToCell(location);
             marker.transform.position = new Vector3(location.x, game.Map.Surface(cell.x, cell.y) + .06f, location.z);
             marker.transform.localScale = new Vector3(radius * 2f, .02f, radius * 2f);
+            marker.GetComponent<Collider>().enabled = false;
             Object.Destroy(marker.GetComponent<Collider>());
             marker.GetComponent<Renderer>().sharedMaterial = VisualFactory.StoneMaterial("door_runes",
                 new Color(1f, .30f, .22f));
             var hazard = marker.AddComponent<BossHazard>();
-            hazard.owner = game; hazard.damage = damage; hazard.radius = radius;
+            hazard.owner = game; hazard.source = source; hazard.damage = damage; hazard.radius = radius;
             hazard.triggeredAt = Time.time + 1.2f;
         }
         private void Update()
         {
+            if (source == null || source.Health <= 0) { Destroy(gameObject); return; }
             if (owner == null || owner.Phase != GamePhase.Playing) return;
             if (Time.time < triggeredAt) return;
             if (owner.Player != null && Vector3.Distance(
