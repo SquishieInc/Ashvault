@@ -16,4 +16,11 @@ Approved baseline V1.0.0 · 2026-12-17 · approved by Christian Martin; open dec
 | RISK-012 | Toolchain/store requirements changes | M/H | Publisher | recheck Unity/Xcode/store rules before RC; backup and compatibility | P4 |
 | RISK-013 | Splash damage through walls or unbounded ammo/summon exploit | M/H | Designer | LOS, cap/duplicate tests and balance harness | P1 |
 | RISK-014 | Public repo accidentally exposes private data/assets/signing | M/H | Publisher | docs-only diff, no attachment URLs or credentials, rights review | all |
+| RISK-015 | HDR/post order or render-scale mismatch blurs retro world/HUD or clips colour | M/H | Rendering Engineer | E3 A/B actual camera/RT path, point upscale, ARGB32 fallback | E3 |
+| RISK-016 | Dynamic lights, fog, reflection passes cause mobile thermal/GPU regression | H/H | Performance Engineer | Device cap, fallback, baseline profiling, optional effects rejected if over budget | E3–E9 |
+| RISK-017 | Atmosphere obscures tells, hazards, gates or reveals secret areas | M/H | QA | Matched visibility captures, low/reduced settings, no gameplay/LOS change | E3–E10 |
+| RISK-018 | Runtime-generated mesh/tangent/bake or shader variants incompatible with new materials | M/H | Technical Artist | E2 fixture normal/UV/shader validation; original material fallback | E2 |
+| RISK-019 | Additional camera, Volume, global fog or RT leaks on transitions/Editor preview | M/H | Architect | Ownership, restore and ten-cycle tests, no recursive reflection/listener | E3–E10 |
+| RISK-020 | Parallel environmental PR and P1A conflict / unapproved scope | M/H | Producer | Separate branch, reserve CHG-006, reconcile shared docs, no rendering code | E0–E2 |
+Proposed environmental risks added 2026-12-28, not accepted; existing RISK-001–014 unchanged.
 No risk accepted by silence; record residual risk, owner and signed exception in acceptance report.

@@ -63,6 +63,22 @@ V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian M
 | MKT-REQ-003 | [DOC-20](../07-Publishing/Marketing-Strategy.md) | Proposed | P4 | Market research / store materials (planned); verify/plan | T-MKT-REQ-003 | [Evidence](Test-Evidence/README.md) — NOT RUN |
 
 
+## Environmental traceability addendum (2026-12-28)
+New stable IDs supplement existing ART/PERF/ACC/TDD/QA requirements; no prior requirement changed or accepted. [Test plan](../09-Specialist/Environment/Environmental-QA.md).
+
+| Requirement | Authority | Classification | Gate | Test | Evidence/status |
+|---|---|---|---|---|---|
+| ENV-REQ-01 | [ENV index](../09-Specialist/Environment/README.md) | Directed | E0–E1 | ENV-QA-01 | Source review complete; runtime NOT RUN |
+| ENV-REQ-02 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E2 | ENV-QA-02 | NOT RUN |
+| ENV-REQ-03 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E3 | ENV-QA-03 | NOT RUN |
+| ENV-REQ-04 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E4 | ENV-QA-04 | NOT RUN |
+| ENV-REQ-05 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E5 | ENV-QA-05 | NOT RUN |
+| ENV-REQ-06 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E6 | ENV-QA-06 | NOT RUN |
+| ENV-REQ-07 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E7 | ENV-QA-07 | NOT RUN |
+| ENV-REQ-08 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E8 | ENV-QA-08 | NOT RUN |
+| ENV-REQ-09 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E9 | ENV-QA-09 | NOT RUN |
+| ENV-REQ-10 | [ENV index](../09-Specialist/Environment/README.md) | Proposed | E10 | ENV-QA-10 | NOT RUN |
+
 ## P0 supplemental evidence mapping (2026-12-17)
 This table maps the actual candidate implementation and evidence to the permanent requirement/test IDs above; partial prototype coverage does not close full production requirements.
 

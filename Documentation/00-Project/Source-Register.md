@@ -26,3 +26,6 @@
 | Damage | radial overlap applies 65% damage with dedup, no per-target obstruction check in Projectile.cs | P1 test and proposed LOS policy, not source fix claim |
 | Source checks | legacy says 72 routes connected | topology only, secrets assumed discoverable; no collision/render proof |
 New Documentation/ is proposed future authoritative specification after owner approval; historical Docs preserved and referenced. No legacy docs silently superseded or removed.
+
+## Environmental source reconciliation (2026-12-28)
+See [E0 audit](../09-Specialist/Environment/E0-Repository-Audit.md) at main fb4d624; [P1A draft PR #4](https://github.com/SquishieInc/Ashvault/pull/4) separate. Root URP 17.6.0 quality overrides assign 3D PC/Mobile renderers despite global pipeline null; PC SSAO active, Mobile feature list empty. Runtime-created geometry, existing ARGB32 retro RT, distance fog, dynamic lights and decals are source-confirmed, no output or device performance proved. Unity 6.6 official comparison linked in ENV-00. No additional production source approval or alternative scenarios.

@@ -37,6 +37,9 @@ Original premium class-based Gothic fantasy retro FPS. Developer/repository Squi
 - [Release checklist](07-Publishing/Release-Checklist.md), [Licensing Register](07-Publishing/Licensing-Register.md), [Privacy Compliance](07-Publishing/Privacy-Compliance.md), [Maintenance](08-Post-Launch/Maintenance-Plan.md), [Content roadmap](08-Post-Launch/Content-Roadmap.md), [Changelog](08-Post-Launch/Changelog.md), [Archive policy](99-Archive/README.md).
 - [Specialist index](09-Specialist/README.md): [Combat](09-Specialist/Combat-Design.md), [Weapon Bible](09-Specialist/Weapon-Design-Bible.md), [Bestiary](09-Specialist/Enemy-Bestiary.md), [Level Design](09-Specialist/Level-Design.md), [Narrative](09-Specialist/Narrative-Design.md), [World/Lore](09-Specialist/World-Lore-Bible.md).
 
+## Environmental workstream (proposed)
+[Environmental Rendering and Atmospheric Design](09-Specialist/Environment/README.md) — E0 source audit, ten specifications and E0–E10 roadmap; date 2026-12-28. Pending E1 approval; DEC-020–027, CHG-007. Concurrent P1A draft PR #4 preserved independently. No production changes and no additional acceptance inferred.
+
 ## Dependency overview
 Concept + market + decision register → GDD / specialist rules → TDD, coding, save/performance → creative direction and UX/motion/audio/access/assets → roadmap, milestone plans and QA/RTM → publishing/legal/release/post-launch. Cross-references may be bidirectional; implementation dependencies follow DOC-14's acyclic gate order. Decisions/approval control everything. No production feature may bypass P0 evidence.
 
