@@ -43,6 +43,27 @@ This register records evidence, recommendations, alternatives, implications and 
 
 | DEC-019 | P0 conditional acceptance / P1A scope | Approved with exception | Record owner P0 acceptance, carry P0-UNI-01–06 unverified local evidence forward before P1 acceptance; authorise P1A with current stats and architecture; leave P1B and DEC-003–016 open | Wait for local evidence before P1; or explicitly approve different architecture/balance | No verified runtime passes inferred; P1 acceptance blocked until exception reviewed; no new stats or architectural migration | EX-P0-001, DOC-14/15/16, P0 report | Christian Martin, 2026-12-17: P0 accepted, proceed to P1; selected explicit carry-forward exception and P1A first |
 
+## Environmental workstream decisions (proposed addendum, 2026-12-28)
+
+Baseline V1.0.0 and DEC-001–019 unchanged. DEC-020–027 are open; Christian Martin must approve before affected work. DEC-010/007/008/013/016 remain controlling where relevant. [E0 audit](../09-Specialist/Environment/E0-Repository-Audit.md) and [E0–E10 plan](../09-Specialist/Environment/Environmental-Roadmap.md).
+
+| ID | Topic | Status | Recommendation | Alternatives | Implications | Dependencies | Approval record |
+|---|---|---|---|---|---|---|---|
+| DEC-020 | Rendering scope and architecture | Open | Retain Unity/URP 3D; incremental visual-only adapter, existing factories/ownership; no HDRP | Prototype single scene first; maintain existing hardcoded configuration | Avoid pipeline migration and P1A interference; custom feature compatibility must be verified | DEC-002/008, E1/E2 | Pending |
+| DEC-021 | HDR/retro presentation and materials | Open | Keep 426×240 point upscale/HUD separation; compare HDR intermediate then LDR output, restrained PBR maps | Keep ARGB32 and painted glow, adjust resolution only if approved | Memory, colour clipping, shader variants, alpha/depth contract | DOC-07/08, E2/E3 | Pending |
+| DEC-022 | Lighting/SSAO/colour standard | Open | Reuse point lights, cap shadows, evaluate existing PC SSAO vs baked AO; per-scenario neutral/ACES comparison | Baked-only AO, Neutral/None, hard shadows | Preserve readable cues; additional lighting cost | DEC-010/016, E3 | Pending |
+| DEC-023 | Advanced atmospheric rendering | Open | Distance/height mist first; optional scoped SSS/planar/caustic/parallax/local fog spike only after profiling | Static/baked/probe fallbacks; defer any high-cost effect | Custom passes, depth/opaque textures, overdraw, reflection privacy of secrets and GPU cap | DEC-010/016, E4/E5/E6 | Pending per feature |
+| DEC-024 | Quality tiers/performance targets | Open | Logical Low/Medium/High/Ultra/Custom mapped to current Mobile/PC assets initially, benchmark caps | Keep two tiers; narrower feature/device matrix | Existing shadow index predicate, tier mapping and UI interplay; no performance claims until DEC-010 | DEC-007/010, E3/E8/E9 | Pending |
+| DEC-025 | Asset workflow and Blender | Open | Modular original assets, UV/normal/AO baking, explicit colliders, FBX and rights manifest; optional local Blender/MCP | Native Unity/manual art or authorised tooling | Scale/tangent/UV consistency, LFS and provenance, no external accounts/packages implied | DEC-013/016, E7 | Pending |
+| DEC-026 | Atmospheric accessibility and lab | Open | Reduced motion/flicker/fog/bloom/distortion, calibration, editor-only reversible preview, preserve cues | Basic reduced-effect toggle and offline fixture, no live custom sliders | Settings depends on P1B; no gameplay save modification; consent for custom UI | DEC-007, E8/E9 | Pending |
+| DEC-027 | Profile and rollout scope | Open | Only canonical Cinder Keep, Weeping Fen, Astral Citadel, 2 pilot maps and 9 existing level briefs; E10 before scaling | One environment pilot initially; defer optional effects | No new episodes; dependency on P2 and P3A, budgets and approval | DEC-015/016, E6/E10 | Pending |
+
+## Environmental change history addendum
+
+| Change | Date | Scope and impact | Status/approval |
+|---|---|---|---|
+| CHG-007 | 2026-12-28 | User-directed docs-only environmental audit/workstream ENV-00–10, RT-01–30, E0–E10. No changes to prior decisions, maps, gameplay/rendering or tests. CHG-006 reserved by P1A draft PR #4; reconcile shared docs before merge. | Planning requested; all new implementation decisions and E1 authorisation pending |
+
 ## Change history
 | Change | Date | Scope and impact | Status/approval |
 |---|---|---|---|
@@ -66,3 +87,4 @@ Traceability: [Requirements Traceability Matrix](../06-Quality-Assurance/Traceab
 | V1.0.0 | 2026-12-17 | Initial Ashvault documentation baseline; reviewed existing source and roadmap; no production changes | Pending |
 | V1.0.0 | 2026-12-17 | Approval recorded; reviewed content retained; individual proposals and open decisions remain subject to separate approval | Approved — Christian Martin |
 | V1.0.0 | 2026-12-17 | Record DEC-019 and CHG-005 without revising earlier decisions or requirements | Owner approved |
+| V1.0.0 | 2026-12-28 | Environmental addendum DEC-020–027 / CHG-007 proposed; existing approved history preserved | Implementation pending |

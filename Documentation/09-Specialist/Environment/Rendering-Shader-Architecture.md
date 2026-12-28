@@ -1,0 +1,55 @@
+# Rendering and shader architecture specification
+
+**ENV-02 · V1.0.0 · Proposed / awaiting owner approval · 2026-12-28 · Owner role: Rendering Engineer / Technical Architect**
+
+Planning only; no production implementation or runtime acceptance. [Workstream index](README.md) · [Decisions](../../00-Project/Decision-Register.md) · [Roadmap](../../04-Production/Roadmap.md).
+
+Authority: [DOC-04](../../02-Technical/TDD.md), [DOC-07](../../02-Technical/Performance.md), DEC-002/008/010/016/020–027. Proposed incremental adapter, not architectural extraction. Existing Atmosphere, VisualFactory, DungeonBuilder, RetroScreen and world ownership remain until separately authorised.
+
+**Contract:** immutable authored EnvironmentProfile (stable scenario/profile ID, palette, lighting/fog/sky/particles, material references, post-processing profile, audio cue reference); optional scene overrides validated at load; QualityProfile maps capability flags and budgets; accessibility overrides applied last; defaults match existing behaviour if missing or invalid. Suggested ScriptableObjects for authoring, not new map/save schema until approved. Runtime adapter applies visual state at world entry and restores previous RenderSettings/Volume state at teardown; children owned by the director/session, release RT/material/mesh/listener resources once, reflection cameras excluded from player camera/audio and recursive rendering. No global mutations from preview after lab close. Visual transitions interpolate bounded cosmetic values only; pause/resume/retry/scene exit cancel or restore; no influence on simulation, RNG, visibility checks, save identity or time.
+  
+Camera path proposal: 3D geometry and alpha-clipped sprites → optional HDR intermediate at chosen world resolution → fog/light effects/transparent ordering → bloom and tone map once → LDR point-sampled retro presentation → full-resolution HUD. Verify camera data, colour space, render scale, targetTexture formats, Render Graph and actual pass order on Metal and desktop graphics APIs. Keep ARGB32 baseline as fallback, compare HDR format support and memory; do not add effects to display camera. Avoid Shader.Find stripping by validated material references/variants after approval. Preserve queue, tint and depth/shadow contract; use normal/tangent validation on generated sector meshes; no collider change. Custom passes require Render Graph-compatible proof, clear ownership and disabled fallback; no HDRP or third-party package without approval.
+  
+## Thirty-technique assessment
+Every row is proposed; source evidence in [E0 audit](E0-Repository-Audit.md). N=native URP capability, C=custom/material/authoring, H=hybrid. Costs qualitative incremental costs relative to baseline, not GPU measurements. L/M/H/U = Low/Medium/High/Ultra; Custom inherits device limits; accessibility overrides always win. Test IDs below are unique subcases of ENV-QA-02–06. No feature must ship merely because listed.
+
+| ID / technique | Compatibility, existing source and use | Candidate / dependency / stage | Cost, tiers & fallback | Acceptance / accessibility |
+|---|---|---|---|---|
+| RT-01 Procedural noise | C; no authored shader found; masonry/moss variation | Baked seeded tile variation first, optional Shader Graph low frequency; E2 | Low baked, medium dynamic; all baked, H/U optional graph | Same seed/UV seams; no crawling or visual noise at retro scale |
+| RT-02 Normal mapping | N; StoneMaterial base maps only | URP Lit normal asset, tangent validation on generated geometry, correct import; E2 | Low-medium; M+; L flat normal | Rotating light, no reversed bumps or shimmer; reduce strength |
+| RT-03 Roughness/smoothness | N; constant .09 smoothness | Pack inverted roughness 1−r in selected URP Lit mask alpha, linear; E2 | Low; all constant or map, L constant | Wet/dry distinguishable, no distracting specular |
+| RT-04 Ambient occlusion | N/H; PC SSAO present, mobile none | Baked material AO all, compare existing SSAO on PC; depth normals; E3 | Medium; H/U SSAO if profiled, L baked | A/B corners without black traps, silhouette halo or double-darkening |
+| RT-05 Soft directional shadows | N; PC soft shadows enabled, Mobile off | Directional sun/moon after roof aperture fixture; caps/cascades; E3 | Medium-high; H/U soft, M/L hard or baked | No acne, leaks/popping, readable paths; lower shadows |
+| RT-06 Subsurface scattering | C; no native URP SSS lighting model | Wax/leaf backlight approximation with thin transmission mask; E5 optional | Medium; H/U selective; L/M diffuse/emissive tint | Backlight distinct, no transparent sorting/flash |
+| RT-07 Planar reflections | C; no native planar probe solution | One bounded reflected-camera pilot, clip plane, layer/culling recursion guards; E5 optional | High; U desktop only candidate, H/L/M probes or painted | No recursion, duplicate listener, leaked RT, mirror reveals secrets |
+| RT-08 Water caustics | C; existing scrolling liquids | Animated projected texture or water shader with world-space mask; E5 | Medium; H/U, M static, L off | Remain in wet zone, no unsafe flicker; static mode |
+| RT-09 Fresnel | C; not explicitly authored | Graph edge factor clamped for portal/water/artefact; E2/E5 | Low-medium; M+; L painted rim | View-angle effect without halo hiding enemies or locks |
+| RT-10 Volumetric fog/scattering | C; current exp² distance fog only | Height mist / limited lit shafts using cards or depth-aware pass; true raymarch experiment separate; E4 | High true volumetrics; H/U limited, M fog cards, L distance only | Depth clipping, no light leaks or hidden tell; fog control |
+| RT-11 Emissive bloom | N; default intensity zero | Emission masks + camera volume/HDR ordering; E3 | Medium; M/H/U restrained, L glow sprites/off | A/B intensity and clipping, HUD unaffected; slider/off |
+| RT-12 ACES tone mapping | N; default mode 0 | Compare None/Neutral/ACES against palette with HDR candidate; E3 | Low-medium; default TBD, L neutral/none | Keys, skin and shadows readable; brightness calibration |
+| RT-13 Dynamic lighting | N; point lights already present | Reuse existing lamps; cap and cull decorative lights, stable gameplay; E3 | Medium-high; all bounded, L emissive fill | Count/shadow budget, no cue loss, no lifecycle leak |
+| RT-14 Light cookies | N; both RP assets support | Authored projection for windows/runes; directional/spot/point capability verify; E3 | Low-medium; H/U, M selected, L baked | No projection through solids/secret hints; static |
+| RT-15 Flickering lights | H; TorchFlicker exists | Deterministic bounded cosmetic wave, reuse component, reduced flicker; E3 | Low CPU, shadow updates costly; all static fallback | No strobe, intensity stays readable; disable modulation |
+| RT-16 Decal projection | H; quads already | Keep impact quads; optional URP Decal Renderer Feature for static weathering; depth/normals and receiver layers; E2/E5 | Medium-high DBuffer; H/U optional, L/M quads/baked | No z fighting, wrong receivers, extra collider or gore-setting bypass |
+| RT-17 Vertex colour blending | C; generated geometry no established colour channel | Mesh colour mask + shader variant for damp/moss transitions; E2 | Low-medium; M+; L texture variation | Geometry/collider and UV unchanged, no sharp seams |
+| RT-18 Triplanar | C; Shader Graph | World-space blend on irregular cliffs only, correct normal transform; E2 | Medium-high sample count; H/U selective, L/M UV | No stretching across rotation, no shimmer |
+| RT-19 Reflection probes | N; asset support configured, no scene evidence | Static cubemap proxies, limited per zone, no continuous realtime refresh; E5 | Medium memory; M+; L painted specular | Correct parallax, no secret leakage, swap/release clean |
+| RT-20 Distance/height fog | H; exp² baseline | Preserve distance fog, height mask approximation, profile blend; E4 | Low-medium; all distance, M+ height | Near threats visible and exterior horizon coherent; slider |
+| RT-21 Particles | N; Particle System available | Pooled dust/embers/spores with capped screen coverage, no physics dependency; E4 | Medium overdraw; M+ sparse, L off | Frame/particle caps, no critical cue loss, reduced motion off |
+| RT-22 Wind/vegetation | C; animated props only | Vertex sway or sprite strip for roots/flags/foliage; E4 | Low-medium; M+; L/static or reduced motion | No collider/nav change, no motion discomfort |
+| RT-23 Contact shadows | H; SSAO existing PC | Grounded painted/blob shadow or AO first, custom depth pass only proven; E3 | Low baked/high pass; L/M blobs, H/U optional | Feet grounded, walls no leaks, silhouette clear |
+| RT-24 Colour grading | N; defaults neutral | Owned scene Volume with fixed exposure/colour balance per profile; E3 | Low-medium; all restrained/fallback neutral | Distinct palettes, full-resolution HUD untouched, colour vision simulation |
+| RT-25 Light probes/indirect | H; support not baked proof | Static authored fixture probes/baked textures; runtime-generated geometry ambient/fill; E3 | Low-medium storage / bake; device tiers as measured | Consistent moving sprite lighting, no probe artifacts, ambient fallback |
+| RT-26 Dynamic skyboxes | H; current roof/window constraints | Original cubemap/gradient, optional slow procedural clouds; E6 after P2A openings | Low static/medium animated; L/M static | No visible seams, geometry escape, moving sky off |
+| RT-27 Environmental weather | C; none established | Cosmetic pooled rain/mist/ash with roof masks; E4/E6 optional | Medium-high; H/U sparse, L/M static/off | No indoor rain leakage, unchanged hazards, reduced motion off |
+| RT-28 Parallax mapping | H; URP Lit height support subject to variant, custom for advanced | Restrained tile relief on selected surfaces, no silhouette geometry; E5 optional | Medium-high; H/U only, normal fallback | No swimming or grazing angle artifacts; disable if uncomfortable |
+| RT-29 Texture atlasing | N/H; directional atlas already | Extend asset atlas/material consolidation with padding, pixel import/UV; E2/E7 | Lower draw calls vs memory; all | No alpha bleed at every tier/platform, memory/draw capture |
+| RT-30 GPU instancing/optimisation | N/H; SRP Batcher enabled, GPU Resident Drawer off | Benchmark batching vs instancing on repeated static props; compatible shaders and material ownership; E9 | Potential GPU/CPU savings; all as measured | Frame Debugger verifies batching, no visual regression or per-instance state leakage |
+
+## Renderer decision criteria
+Prioritise RT-01–05, 09, 11–15, 20, 21, 24, 29–30; stage others only in approved fixtures. RT-06/07/10 (full volumetric)/28 are optional research, not release requirements. No render effect changes collision, detection, map seeds or combat timing. Compare every variant on the same camera and fixed lighting/seed. See [performance](Environmental-Performance.md) and [QA](Environmental-QA.md).
+
+## Revision history
+| Version | Date | Change | Approval |
+|---|---|---|---|
+| V1.0.0 | 2026-12-28 | Initial environmental workstream proposal | Pending Christian Martin |

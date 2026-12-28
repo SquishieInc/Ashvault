@@ -65,6 +65,22 @@ V1.0.0 · Approved baseline · 2026-12-17 · owner QA · approved by Christian M
 Existing source checker: python3 Tools/check_unity_project.py validates root scene/packages, nine JSON maps, 72 static class routes, spawn markers, obsolete API. Historical report says passes; runtime not verified. Maintain fixed pure fixture hashes where useful after P0; do not fabricate counts.
 
 
+## Environmental test planning addendum (2026-12-28)
+Proposed, no execution or acceptance inferred. Existing test IDs and P0/P1A evidence preserved.
+
+| Test ID | Requirement | Plan / evidence | Status |
+|---|---|---|---|
+| ENV-QA-01 | ENV-REQ-01 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | Source review complete; runtime NOT RUN |
+| ENV-QA-02 | ENV-REQ-02 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+| ENV-QA-03 | ENV-REQ-03 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+| ENV-QA-04 | ENV-REQ-04 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+| ENV-QA-05 | ENV-REQ-05 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+| ENV-QA-06 | ENV-REQ-06 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+| ENV-QA-07 | ENV-REQ-07 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+| ENV-QA-08 | ENV-REQ-08 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+| ENV-QA-09 | ENV-REQ-09 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+| ENV-QA-10 | ENV-REQ-10 | [Environmental QA](../09-Specialist/Environment/Environmental-QA.md) | NOT RUN |
+
 ## P0 baseline regression extension
 No existing T-identifiers renumbered. See [plan](../05-Planning/P0-Prototype-Stabilisation.md) for measurable thresholds and execution steps.
 

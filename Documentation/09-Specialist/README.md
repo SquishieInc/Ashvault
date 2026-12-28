@@ -7,3 +7,5 @@ V1.0.0 Approved baseline · 2026-12-17 · approved by Christian Martin (2026-12-
 - [Narrative Design](Narrative-Design.md) — original lore, class motivations, route and beat coverage.
 - [World and Lore Bible](World-Lore-Bible.md) — working setting rules and creative constraints.
 No economy/monetisation, multiplayer, procedural generation, educational/dice, external API or branching quest spec required at present. Future documents require approved scope. Specific mechanics and content concepts pending DEC-004/006/009/011/015/016.
+
+- [Environmental rendering and atmospheric design](Environment/README.md) — proposed ENV-00–10 workstream, E0 review only; production blocked pending approval (CHG-007).
